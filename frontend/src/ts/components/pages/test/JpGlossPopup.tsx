@@ -1,34 +1,89 @@
-import { JSXElement, onCleanup, onMount, Show } from "solid-js";
+import {
+  createEffect,
+  createSignal,
+  JSXElement,
+  on,
+  onCleanup,
+  onMount,
+  Show,
+} from "solid-js";
 import { Portal } from "solid-js/web";
 
-import { getGlossPopup, setGlossPopup } from "../../../jpvocab/state";
+import { placeGlossPopup } from "../../../jpvocab/gloss";
+import { closeGlossPopup, getGlossPopup } from "../../../jpvocab/state";
+import {
+  getActiveWordIndex,
+  getTestId,
+  isTestActive,
+} from "../../../test/engine/state";
 
 /**
- * japanese vocab click-to-translate: the meaning of the clicked word, under
- * it. Any key, a click elsewhere, scrolling or resizing closes it.
+ * japanese vocab click-to-translate: the meaning of the clicked word, above
+ * it (below without room). Follows the word as the lines move; any test
+ * input, a click elsewhere, a restart or the word leaving closes it.
  */
 export function JpGlossPopup(): JSXElement {
-  const close = (): void => {
-    if (getGlossPopup() !== null) setGlossPopup(null);
-  };
+  let ref: HTMLDivElement | undefined;
+  const [position, setPosition] = createSignal<{
+    left: number;
+    top: number;
+  } | null>(null);
+
   const onPointerDown = (e: PointerEvent): void => {
     // a click on a word opens that word's popup instead
     const target = e.target as Element | null;
     if (target?.closest(".word.jp")) return;
-    close();
+    closeGlossPopup();
   };
   onMount(() => {
-    document.addEventListener("keydown", close, true);
+    document.addEventListener("keydown", closeGlossPopup, true);
+    document.addEventListener("beforeinput", closeGlossPopup, true);
+    document.addEventListener("compositionstart", closeGlossPopup, true);
     document.addEventListener("pointerdown", onPointerDown, true);
-    window.addEventListener("scroll", close, true);
-    window.addEventListener("resize", close);
+    window.addEventListener("resize", closeGlossPopup);
   });
   onCleanup(() => {
-    document.removeEventListener("keydown", close, true);
+    document.removeEventListener("keydown", closeGlossPopup, true);
+    document.removeEventListener("beforeinput", closeGlossPopup, true);
+    document.removeEventListener("compositionstart", closeGlossPopup, true);
     document.removeEventListener("pointerdown", onPointerDown, true);
-    window.removeEventListener("scroll", close, true);
-    window.removeEventListener("resize", close);
-    close();
+    window.removeEventListener("resize", closeGlossPopup);
+    closeGlossPopup();
+  });
+
+  // typing, a started test or a restart closes it
+  createEffect(
+    on([getActiveWordIndex, getTestId, isTestActive], closeGlossPopup, {
+      defer: true,
+    }),
+  );
+
+  // anchored to the word: measured every frame while open
+  createEffect(() => {
+    const popup = getGlossPopup();
+    setPosition(null);
+    if (popup === null) return;
+    let frame = 0;
+    const measure = (): void => {
+      if (!popup.anchor.isConnected) {
+        closeGlossPopup();
+        return;
+      }
+      const word = popup.anchor.getBoundingClientRect();
+      const size = ref?.getBoundingClientRect() ?? { width: 0, height: 0 };
+      const next = placeGlossPopup(
+        word,
+        size,
+        document.documentElement.clientWidth,
+      );
+      const prev = position();
+      if (prev?.left !== next.left || prev.top !== next.top) {
+        setPosition({ left: next.left, top: next.top });
+      }
+      frame = requestAnimationFrame(measure);
+    };
+    frame = requestAnimationFrame(measure);
+    onCleanup(() => cancelAnimationFrame(frame));
   });
 
   return (
@@ -36,10 +91,13 @@ export function JpGlossPopup(): JSXElement {
       {(popup) => (
         <Portal>
           <div
+            ref={(el) => (ref = el)}
             class="pointer-events-none fixed z-50 -translate-x-1/2 rounded bg-sub-alt px-3 py-2 text-center text-sm text-text shadow-lg"
             style={{
-              left: `${popup().x}px`,
-              top: `${popup().y + 6}px`,
+              left: `${position()?.left ?? 0}px`,
+              top: `${position()?.top ?? 0}px`,
+              // hidden until measured
+              visibility: position() === null ? "hidden" : "visible",
             }}
             data-ui-element="jpGlossPopup"
           >

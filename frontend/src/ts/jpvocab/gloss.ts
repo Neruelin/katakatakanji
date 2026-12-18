@@ -38,3 +38,26 @@ export function getGlossInfo(
     lemma: lemma !== null && lemma !== "" && lemma !== surface ? lemma : null,
   };
 }
+
+type Rect = { left: number; top: number; bottom: number; width: number };
+
+/**
+ * Where the popup goes: centered above its word, below when there is no room
+ * above, kept inside the viewport horizontally.
+ */
+export function placeGlossPopup(
+  word: Rect,
+  popup: { width: number; height: number },
+  viewportWidth: number,
+  gap = 6,
+): { left: number; top: number; above: boolean } {
+  const half = popup.width / 2;
+  const center = word.left + word.width / 2;
+  const left = Math.min(
+    Math.max(center, half + gap),
+    Math.max(half + gap, viewportWidth - half - gap),
+  );
+  const aboveTop = word.top - popup.height - gap;
+  if (aboveTop >= gap) return { left, top: aboveTop, above: true };
+  return { left, top: word.bottom + gap, above: false };
+}

@@ -17,6 +17,7 @@ import {
   JP_VOCAB_LANGUAGE,
   addWrongKey,
   getHint,
+  closeGlossPopup,
   setHint,
   setPendingRomaji,
 } from "./state";
@@ -112,6 +113,7 @@ export function claimJpVocabKeydown(
   if (isTestFinished() || isTestRestarting()) return false;
 
   const key = event.key;
+  closeGlossPopup();
   if (key === "Backspace") {
     // pending romaji is deleted here, a kana by the normal delete
     if (queued > 0 || !hasPendingRomaji()) {
@@ -149,6 +151,7 @@ function enqueue(fn: () => Promise<void>): void {
  * each char goes through the matcher, romaji as keys, kana as kana.
  */
 export function feedJpVocabText(text: string, now: number): void {
+  closeGlossPopup();
   for (const char of text) {
     if (/^[\x21-\x7e]$/.test(char)) {
       enqueue(async () => feedKey(char, now));
@@ -170,6 +173,7 @@ export function claimJpVocabInsert(event: InputEvent, now: number): boolean {
   if (event.inputType !== "insertText" || event.data === null) return false;
   if (isTestFinished() || isTestRestarting()) return false;
   event.preventDefault();
+  closeGlossPopup();
   const data = event.data;
   if (data === lastClaimedKey) {
     lastClaimedKey = null;

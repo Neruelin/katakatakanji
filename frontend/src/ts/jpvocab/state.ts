@@ -224,12 +224,16 @@ export function resetJpVocabTypingState(): void {
   setHint({ index: -1, romaji: "" });
 }
 
-/** The open click-to-translate popup, at the bottom center of its word. */
+/** The open click-to-translate popup, anchored to its word's element. */
 export type GlossPopup = {
   index: number;
   info: GlossInfo;
-  x: number;
-  y: number;
+  anchor: HTMLElement;
 };
 const [getGlossPopup, setGlossPopup] = createSignal<GlossPopup | null>(null);
 export { getGlossPopup, setGlossPopup };
+
+/** Any test input closes the click-to-translate popup. */
+export function closeGlossPopup(): void {
+  if (getGlossPopup() !== null) setGlossPopup(null);
+}

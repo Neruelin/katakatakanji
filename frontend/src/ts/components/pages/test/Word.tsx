@@ -103,12 +103,10 @@ export function Word(props: {
         if (jp === undefined) return;
         const info = getGlossInfo(jp, props.word.isTyped);
         if (info === null) return;
-        const rect = e.currentTarget.getBoundingClientRect();
         setGlossPopup({
           index: props.word.index,
           info,
-          x: rect.left + rect.width / 2,
-          y: rect.bottom,
+          anchor: e.currentTarget,
         });
       }}
     >

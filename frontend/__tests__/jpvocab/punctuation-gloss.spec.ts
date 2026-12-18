@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Token } from "../../src/ts/jpvocab/engine";
-import { getGlossInfo } from "../../src/ts/jpvocab/gloss";
+import { getGlossInfo, placeGlossPopup } from "../../src/ts/jpvocab/gloss";
 import { foldPunctuation } from "../../src/ts/jpvocab/punctuation";
 
 function token(
@@ -83,5 +83,27 @@ describe("getGlossInfo", () => {
         false,
       )?.lemma,
     ).toBe(null);
+  });
+});
+
+describe("placeGlossPopup", () => {
+  const popup = { width: 100, height: 40 };
+
+  it("goes centered above the word", () => {
+    const word = { left: 200, top: 300, bottom: 340, width: 50 };
+    expect(placeGlossPopup(word, popup, 1000)).toEqual({
+      left: 225,
+      top: 254,
+      above: true,
+    });
+  });
+
+  it("goes below without room above, inside the viewport", () => {
+    const word = { left: 0, top: 10, bottom: 50, width: 20 };
+    expect(placeGlossPopup(word, popup, 1000)).toEqual({
+      left: 56,
+      top: 56,
+      above: false,
+    });
   });
 });
