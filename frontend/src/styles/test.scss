@@ -621,4 +621,9 @@ body.fb-arrows {
     color: transparent;
     border-bottom-color: var(--sub-color);
   }
+  // a blocked key would show the expected kana: keep the answer hidden
+  &.jpBlank letter.incorrect {
+    color: transparent;
+    border-bottom-color: var(--error-color);
+  }
 }

@@ -4,11 +4,14 @@ import { getCurrentInput } from "../test/engine/events/data";
 import {
   getActiveWordIndex,
   getTestId,
+  isTestActive,
   isTestFinished,
   isTestRestarting,
 } from "../test/engine/state";
 import * as TestWords from "../test/engine/test-words";
-import { isComposing } from "../states/test";
+import { isComposing, setFocusMode } from "../states/test";
+import { setWordInput } from "../states/words-render";
+import * as TestLogic from "../test/test-logic";
 import { createMatcher, type Matcher } from "./engine";
 import {
   JP_VOCAB_LANGUAGE,
@@ -162,6 +165,13 @@ export async function handleJpVocabKeydown(
 
   const newKana = result.kanaDone.slice(doneBefore);
   showPending(wordIndex, current);
+  if (newKana === "") {
+    // romaji toward the next kana: the test runs, a blocked letter clears
+    if (!isTestActive()) TestLogic.startTest(now);
+    setWordInput(wordIndex, input, "");
+    setFocusMode(true);
+    return true;
+  }
   for (const char of newKana) {
     await emulateInsertText({ data: char, now });
   }
