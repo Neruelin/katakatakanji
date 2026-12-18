@@ -1,0 +1,19 @@
+{
+  "name": "gen",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1193.0",
+    "@aws-sdk/credential-providers": "^3.1193.0",
+    "@aws/bedrock-token-generator": "^1.1.0",
+    "kuromoji": "^0.1.2"
+  }
+}
