@@ -1,5 +1,13 @@
 {
-  "ignorePatterns": ["node_modules", "dist", "coverage", ".firebase", ".turbo"],
+  "ignorePatterns": [
+    "node_modules",
+    "dist",
+    "coverage",
+    ".firebase",
+    ".turbo",
+    // vendored romaji matcher of the japanese vocab language, own style
+    "src/ts/jpvocab/engine"
+  ],
   "extends": [
     ".oxlintrc.core.json",
     "../packages/oxlint-config/index.jsonc",

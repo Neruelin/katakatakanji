@@ -25,6 +25,7 @@ import {
   logTestEvent,
 } from "../../test/engine/events/data";
 import { getTestEventCode, keysToTrack } from "../helpers/test-event-code";
+import { handleJpVocabKeydown } from "../../jpvocab/input";
 
 export async function handleTab(e: KeyboardEvent, now: number): Promise<void> {
   if (wordsHaveTab() && !e.shiftKey) {
@@ -150,6 +151,8 @@ export async function onKeydown(event: KeyboardEvent): Promise<void> {
     event.preventDefault();
     return;
   }
+
+  if (await handleJpVocabKeydown(event, now)) return;
 
   if (getConfig.layout !== "default") {
     const emulatedChar = await getCharFromEvent(event);

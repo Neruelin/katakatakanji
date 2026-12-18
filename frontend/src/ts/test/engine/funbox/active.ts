@@ -13,6 +13,10 @@ export function isFunboxActive(funbox: FunboxName): boolean {
 }
 
 export function isFunboxActiveWithProperty(property: FunboxProperty): boolean {
+  // japanese vocab: a word commits once its reading is typed, no spaces
+  if (property === "nospace" && getConfig.language === "japanese_vocab") {
+    return true;
+  }
   return getActiveFunboxNames().some((name) =>
     metadata[name]?.properties?.includes(property),
   );

@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "sentences": [
+    {
+      "id": "s0001",
+      "level": "N5",
+      "text": "私は毎朝コーヒーを飲みます。",
+      "en": "I drink coffee every morning.",
+      "tokens": [
+        {
+          "surface": "私",
+          "reading": "わたし",
+          "pos": "pronoun",
+          "gloss": "I",
+          "lemma": "私",
+          "jlpt": "N5",
+          "blankable": true
+        },
+        {
+          "surface": "は",
+          "reading": "は",
+          "pos": "particle",
+          "gloss": null,
+          "lemma": null,
+          "jlpt": null,
+          "blankable": false
+        },
+        {
+          "surface": "毎朝",
+          "reading": "まいあさ",
+          "pos": "noun",
+          "gloss": "every morning",
+          "lemma": "毎朝",
+          "jlpt": "N5",
+          "blankable": true
+        },
+        {
+          "surface": "コーヒー",
+          "reading": "コーヒー",
+          "pos": "noun",
+          "gloss": "coffee",
+          "lemma": "コーヒー",
+          "jlpt": "N5",
+          "blankable": true
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "pos": "particle",
+          "gloss": null,
+          "lemma": null,
+          "jlpt": null,
+          "blankable": false
+        },
+        {
+          "surface": "飲みます",
+          "reading": "のみます",
+          "pos": "verb",
+          "gloss": "drink (polite)",
+          "lemma": "飲む",
+          "jlpt": "N5",
+          "blankable": true
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "pos": "punct",
+          "gloss": null,
+          "lemma": null,
+          "jlpt": null,
+          "blankable": false
+        }
+      ]
+    },
+    {
+      "id": "s0002",
+      "level": "N5",
+      "text": "駅の前で友達を待っています。",
+      "en": "I am waiting for a friend in front of the station.",
+      "tokens": [
+        {
+          "surface": "駅",
+          "reading": "えき",
+          "pos": "noun",
+          "gloss": "station",
+          "lemma": "駅",
+          "jlpt": "N5",
+          "blankable": true
+        },
+        {
+          "surface": "の",
+          "reading": "の",
+          "pos": "particle",
+          "gloss": null,
+          "lemma": null,
+          "jlpt": null,
+          "blankable": false
+        },
+        {
+          "surface": "前",
+          "reading": "まえ",
+          "pos": "noun",
+          "gloss": "front",
+          "lemma": "前",
+          "jlpt": "N5",
+          "blankable": true
+        },
+        {
+          "surface": "で",
+          "reading": "で",
+          "pos": "particle",
+          "gloss": null,
+          "lemma": null,
+          "jlpt": null,
+          "blankable": false
+        },
+        {
+          "surface": "友達",
+          "reading": "ともだち",
+          "pos": "noun",
+          "gloss": "friend",
+          "lemma": "友達",
+          "jlpt": "N5",
+          "blankable": true
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "pos": "particle",
+          "gloss": null,
+          "lemma": null,
+          "jlpt": null,
+          "blankable": false
+        },
+        {
+          "surface": "待っています",
+          "reading": "まっています",
+          "pos": "verb",
+          "gloss": "am waiting",
+          "lemma": "待つ",
+          "jlpt": "N5",
+          "blankable": true
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "pos": "punct",
+          "gloss": null,
+          "lemma": null,
+          "jlpt": null,
+          "blankable": false
+        }
+      ]
+    },
+    {
+      "id": "s0003",
+      "level": "N4",
+      "text": "昨日は雨が降ったので、家で本を読みました。",
+      "en": "It rained yesterday, so I read a book at home.",
+      "tokens": [
+        {
+          "surface": "昨日",
+          "reading": "きのう",
+          "pos": "noun",
+          "gloss": "yesterday",
+          "lemma": "昨日",
+          "jlpt": "N5",
+          "blankable": true
+        },
+        {
+          "surface": "は",
+          "reading": "は",
+          "pos": "particle",
+          "gloss": null,
+          "lemma": null,
+          "jlpt": null,
+          "blankable": false
+        },
+        {
+          "surface": "雨",
+          "reading": "あめ",
+          "pos": "noun",
+          "gloss": "rain",
+          "lemma": "雨",
+          "jlpt": "N5",
+          "blankable": true
+        },
+        {
+          "surface": "が",
+          "reading": "が",
+          "pos": "particle",
+          "gloss": null,
+          "lemma": null,
+          "jlpt": null,
+          "blankable": false
+        },
+        {
+          "surface": "降った",
+          "reading": "ふった",
+          "pos": "verb",
+          "gloss": "fell (rain)",
+          "lemma": "降る",
+          "jlpt": "N5",
+          "blankable": true
+        },
+        {
+          "surface": "ので",
+          "reading": "ので",
+          "pos": "particle",
+          "gloss": null,
+          "lemma": null,
+          "jlpt": null,
+          "blankable": false
+        },
+        {
+          "surface": "、",
+          "reading": "、",
+          "pos": "punct",
+          "gloss": null,
+          "lemma": null,
+          "jlpt": null,
+          "blankable": false
+        },
+        {
+          "surface": "家",
+          "reading": "いえ",
+          "pos": "noun",
+          "gloss": "house, home",
+          "lemma": "家",
+          "jlpt": "N5",
+          "blankable": true
+        },
+        {
+          "surface": "で",
+          "reading": "で",
+          "pos": "particle",
+          "gloss": null,
+          "lemma": null,
+          "jlpt": null,
+          "blankable": false
+        },
+        {
+          "surface": "本",
+          "reading": "ほん",
+          "pos": "noun",
+          "gloss": "book",
+          "lemma": "本",
+          "jlpt": "N5",
+          "blankable": true
+        },
+        {
+          "surface": "を",
+          "reading": "を",
+          "pos": "particle",
+          "gloss": null,
+          "lemma": null,
+          "jlpt": null,
+          "blankable": false
+        },
+        {
+          "surface": "読みました",
+          "reading": "よみました",
+          "pos": "verb",
+          "gloss": "read (past, polite)",
+          "lemma": "読む",
+          "jlpt": "N5",
+          "blankable": true
+        },
+        {
+          "surface": "。",
+          "reading": "。",
+          "pos": "punct",
+          "gloss": null,
+          "lemma": null,
+          "jlpt": null,
+          "blankable": false
+        }
+      ]
+    }
+  ]
+}

@@ -110,6 +110,14 @@ export function takeTestSettings(customText: CustomTextSettings): void {
 }
 
 /**
+ * The japanese vocab language counts sentences in words mode: the generation
+ * sets the word count the sentences came to.
+ */
+export function setTestWordsCount(words: number): void {
+  setTestSettings("words", words);
+}
+
+/**
  * The current test is long, too long to quick restart (eg. 1000+ words, 15+
  * minutes, a long custom text): restarting it asks for more. Reactive.
  */

@@ -291,6 +291,7 @@ export const LanguageSchema = z.enum(
     "japanese_katakana",
     "japanese_romaji",
     "japanese_romaji_1k",
+    "japanese_vocab",
     "sinhala",
     "latvian",
     "latvian_1k",

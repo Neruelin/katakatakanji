@@ -235,7 +235,13 @@ export async function onInsertText(options: OnInsertTextParams): Promise<void> {
   // like accuracy, keypress errors, and missed words
   let removeLastChar = false;
   let visualInputOverride: string | undefined;
-  if (getConfig.stopOnError === "letter" && !correct) {
+  // japanese vocab stops on a wrong key like the typing games: the romaji
+  // matcher only lets keys through that fit the reading
+  if (
+    (getConfig.stopOnError === "letter" ||
+      getConfig.language === "japanese_vocab") &&
+    !correct
+  ) {
     if (!getConfig.blindMode) {
       visualInputOverride = testInput + data;
     }

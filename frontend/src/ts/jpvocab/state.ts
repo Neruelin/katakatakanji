@@ -1,0 +1,157 @@
+import { createSignal } from "solid-js";
+import { cachedFetchJson } from "../utils/json-data";
+import {
+  buildDisplay,
+  selectBlanks,
+  type BlankKind,
+  type Corpus,
+  type Sentence,
+  type Token,
+  type TokenDisplay,
+} from "./engine";
+import { getJpVocabSettings } from "./settings";
+
+export const JP_VOCAB_LANGUAGE = "japanese_vocab";
+
+/** A test word of the japanese vocab language: one token of a sentence. */
+export type JpWord = {
+  token: Token;
+  display: TokenDisplay;
+  sentence: Sentence;
+  /** nth sentence of the test, from 0 */
+  sentenceOrdinal: number;
+  tokenIndex: number;
+};
+
+let corpus: Corpus | undefined;
+
+export async function loadJpVocabCorpus(): Promise<Corpus> {
+  corpus ??= await cachedFetchJson<Corpus>("/jpvocab/corpus.json");
+  if (corpus.sentences.length === 0) {
+    throw new Error("Japanese vocab corpus is empty");
+  }
+  return corpus;
+}
+
+// test words by word index, and the planned ones not handed out yet
+let words: JpWord[] = [];
+let queue: JpWord[] = [];
+let sentenceCount = 0;
+let recentIds: string[] = [];
+
+// bumped when the words are replaced, the renderer re-reads them
+const [getWordsVersion, setWordsVersion] = createSignal(0);
+export { getWordsVersion };
+
+export function getJpWord(index: number): JpWord | undefined {
+  getWordsVersion();
+  return words[index];
+}
+
+export function getAllJpWords(): readonly JpWord[] {
+  getWordsVersion();
+  return words;
+}
+
+function pickSentence(): Sentence {
+  const sentences = (corpus as Corpus).sentences;
+  let sentence = sentences[Math.floor(Math.random() * sentences.length)];
+  for (let i = 0; i < 50 && recentIds.includes(sentence?.id ?? ""); i++) {
+    sentence = sentences[Math.floor(Math.random() * sentences.length)];
+  }
+  const picked = sentence as Sentence;
+  recentIds.push(picked.id);
+  if (recentIds.length > Math.min(30, Math.floor(sentences.length / 2))) {
+    recentIds.shift();
+  }
+  return picked;
+}
+
+function planSentence(): number {
+  const sentence = pickSentence();
+  const settings = getJpVocabSettings();
+  const kinds: BlankKind[] = [];
+  if (settings.blankEnglish) kinds.push("english");
+  if (settings.blankKanji) kinds.push("kanji");
+  const blanks =
+    settings.blankInterval > 0
+      ? selectBlanks(sentence.tokens, {
+          interval: settings.blankInterval,
+          kinds,
+          seed: Math.floor(Math.random() * 2 ** 31),
+        })
+      : undefined;
+  const display = buildDisplay(sentence, blanks);
+  const ordinal = sentenceCount++;
+  sentence.tokens.forEach((token, tokenIndex) => {
+    queue.push({
+      token,
+      display: display[tokenIndex] as TokenDisplay,
+      sentence,
+      sentenceOrdinal: ordinal,
+      tokenIndex,
+    });
+  });
+  return sentence.tokens.length;
+}
+
+let plannedTotal: number | undefined;
+
+/**
+ * New test words. `sentences`: plan that many sentences up front (words
+ * mode), otherwise sentences are planned as the words are needed. A repeated
+ * test keeps the words: the generator repeats them by index.
+ * @returns the planned token count, or undefined
+ */
+export async function resetJpVocabWords(options: {
+  sentences: number | undefined;
+  repeated: boolean;
+}): Promise<number | undefined> {
+  await loadJpVocabCorpus();
+  resetJpVocabTypingState();
+  if (options.repeated && words.length > 0) return plannedTotal;
+  words = [];
+  queue = [];
+  sentenceCount = 0;
+  plannedTotal = undefined;
+  setWordsVersion((v) => v + 1);
+  const { sentences } = options;
+  if (sentences === undefined || sentences <= 0) return undefined;
+  let total = 0;
+  for (let i = 0; i < sentences; i++) total += planSentence();
+  plannedTotal = total;
+  return total;
+}
+
+/** The test word at `index`, planning the next sentence when needed. */
+export function nextJpWord(index: number): JpWord {
+  if (queue.length === 0) planSentence();
+  const word = queue.shift() as JpWord;
+  words[index] = word;
+  return word;
+}
+
+// per word typing state, for hints and the results
+const [getWrongKeys, setWrongKeys] = createSignal<Record<number, number>>({});
+const [getPendingRomaji, setPendingRomaji] = createSignal<{
+  index: number;
+  romaji: string;
+}>({ index: -1, romaji: "" });
+const [getHint, setHint] = createSignal<{ index: number; romaji: string }>({
+  index: -1,
+  romaji: "",
+});
+
+export { getWrongKeys, getPendingRomaji, setPendingRomaji, getHint, setHint };
+
+export function addWrongKey(index: number): number {
+  const count = (getWrongKeys()[index] ?? 0) + 1;
+  setWrongKeys((prev) => ({ ...prev, [index]: count }));
+  return count;
+}
+
+export function resetJpVocabTypingState(): void {
+  setWrongKeys({});
+  setPendingRomaji({ index: -1, romaji: "" });
+  setHint({ index: -1, romaji: "" });
+}

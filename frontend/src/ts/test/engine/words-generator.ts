@@ -1,4 +1,4 @@
-import { getTestSettings } from "./test-settings";
+import { getTestSettings, setTestWordsCount } from "./test-settings";
 import { getConfig } from "../../config/store";
 import {
   setConfig,
@@ -44,6 +44,11 @@ import {
   setCurrentQuote,
 } from "../../states/test";
 import * as TestWords from "./test-words";
+import {
+  JP_VOCAB_LANGUAGE,
+  nextJpWord,
+  resetJpVocabWords,
+} from "../../jpvocab/state";
 
 //pin implementation
 const random = Math.random;
@@ -692,6 +697,17 @@ export async function generateWords(
   sectionIndex = 0;
   sectionHistory = [];
   currentLanguage = language;
+  if (language.name === JP_VOCAB_LANGUAGE) {
+    // words mode counts sentences: the test is as many words as their tokens
+    const isWordsMode =
+      getTestSettings().mode === "words" && getTestSettings().words > 0;
+    const total = await resetJpVocabWords({
+      sentences: isWordsMode ? getTestSettings().words : undefined,
+      repeated: isRepeated(),
+    });
+    assertCurrent(isCurrent);
+    if (isWordsMode && total !== undefined) setTestWordsCount(total);
+  }
   const rawWordList: string[] = [];
   const ret: GenerateWordsReturn = {
     words: [],
@@ -887,6 +903,18 @@ export async function getNextWord(
       sectionIndex++;
       return repeated;
     }
+  }
+
+  if (currentLanguage.name === JP_VOCAB_LANGUAGE) {
+    // a token of the planned sentences, typed as its reading
+    const jpWord = nextJpWord(wordIndex);
+    const ret = {
+      word: appendCommitCharacter(jpWord.token.reading),
+      wordRaw: jpWord.token.reading,
+      sectionIndex: jpWord.sentenceOrdinal + 1,
+    };
+    previousGetNextWordReturns.push(ret);
+    return ret;
   }
 
   const funboxFrequency = getFunboxWordsFrequency() ?? "normal";

@@ -242,6 +242,7 @@ export const LanguageGroups: Record<string, Language[]> = {
     "japanese_katakana",
     "japanese_romaji",
     "japanese_romaji_1k",
+    "japanese_vocab",
   ],
   hindi: ["hindi", "hindi_1k", "hinglish"],
   sanskrit: ["sanskrit", "sanskrit_roman"],
