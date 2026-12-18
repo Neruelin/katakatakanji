@@ -69,6 +69,8 @@ import { CapsWarning } from "./CapsWarning";
 import { CompositionDisplay } from "./CompositionDisplay";
 import { focusWordsEvent } from "./focus-words";
 import { FunboxTimer } from "./FunboxTimer";
+import { JpVocabConfig } from "./JpVocabConfig";
+import { JpVocabTranslation } from "./JpVocabTranslation";
 import { LiveStatsMini } from "./live-stats/LiveStatsMini";
 import { LiveStatsTextBottom } from "./live-stats/LiveStatsTextBottom";
 import { LiveStatsTextTop } from "./live-stats/LiveStatsTextTop";
@@ -395,6 +397,7 @@ export function TestPage(): JSXElement {
       <MonkeyPower />
       <div class="full-width">
         <TestConfig />
+        <JpVocabConfig />
       </div>
 
       <div
@@ -436,6 +439,9 @@ export function TestPage(): JSXElement {
           </div>
         </TestPageWords>
 
+        <div>
+          <JpVocabTranslation />
+        </div>
         <div>
           <CompositionDisplay />
         </div>

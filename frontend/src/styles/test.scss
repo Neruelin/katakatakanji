@@ -580,3 +580,45 @@ body.fb-arrows {
     }
   }
 }
+
+/* japanese vocab language: kanji or blank prompt above the typed kana */
+:is(#words, [data-ui-element="words"]) .word.jp {
+  margin: 0.25em 0.3em;
+  text-align: center;
+
+  .jpAnnotation,
+  .jpRomaji {
+    display: block;
+    height: 1.3em;
+    line-height: 1.3em;
+    font-size: 0.6em;
+    white-space: nowrap;
+    color: var(--sub-color);
+  }
+  .jpAnnotation.jpKanji {
+    font-size: 0.75em;
+    height: 1.04em;
+    line-height: 1.04em;
+    color: var(--main-color);
+  }
+  .jpAnnotation.jpEnglish .jpGloss {
+    font-size: 0.8em;
+    padding: 0 0.4em;
+    border-radius: 0.3em;
+    background: var(--sub-alt-color);
+    color: var(--main-color);
+  }
+  .jpRomaji {
+    font-size: 0.45em;
+    &.jpHint {
+      color: var(--error-color);
+    }
+  }
+  &.typed .jpAnnotation {
+    color: var(--text-color);
+  }
+  &.jpBlank letter:not(.correct, .incorrect) {
+    color: transparent;
+    border-bottom-color: var(--sub-color);
+  }
+}

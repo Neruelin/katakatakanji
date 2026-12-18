@@ -1,10 +1,20 @@
-import { createMemo, Index, JSXElement, onCleanup, onMount } from "solid-js";
+import {
+  createMemo,
+  Index,
+  JSXElement,
+  onCleanup,
+  onMount,
+  Show,
+} from "solid-js";
 
 import type { RenderedWord } from "../../../states/words-render";
 import type { WordRegistry } from "./word-registry";
 
 import { getConfig } from "../../../config/store";
+import { getJpWord } from "../../../jpvocab/state";
 import { cn } from "../../../utils/cn";
+import { JpWordAnnotation } from "./JpWordAnnotation";
+import { JpWordRomaji } from "./JpWordRomaji";
 import { createLetters, createZenLetters } from "./letters";
 import { TypoHints } from "./TypoHints";
 import { WordLetter } from "./WordLetter";
@@ -43,6 +53,9 @@ export function Word(props: {
     if (isIncorrect()) return "typedIncorrectly";
     return props.word.isTyped ? "typed" : "untyped";
   };
+  // japanese vocab: a token, its kana typed under its kanji or blank prompt
+  const jpWord = (): ReturnType<typeof getJpWord> =>
+    props.rendersLettersFromInput ? undefined : getJpWord(props.word.index);
   let wordRef: HTMLDivElement | undefined;
   // the rendered letters in order, filled by their refs
   const letterRefs: HTMLElement[] = [];
@@ -75,8 +88,16 @@ export function Word(props: {
         error: isIncorrect(),
         // letters run in the word's direction, so the caret can rely on it
         "[unicode-bidi:bidi-override]": props.word.direction !== undefined,
+        jp: jpWord() !== undefined,
+        jpBlank: jpWord()?.display.isBlank === true && !props.word.isTyped,
       })}
     >
+      <Show when={jpWord()}>
+        <JpWordAnnotation
+          index={props.word.index}
+          isTyped={props.word.isTyped}
+        />
+      </Show>
       <Index each={letters()}>
         {(letter, i) => {
           // removed letters are always the last ones
@@ -88,6 +109,9 @@ export function Word(props: {
           );
         }}
       </Index>
+      <Show when={jpWord()}>
+        <JpWordRomaji index={props.word.index} />
+      </Show>
       <TypoHints
         word={props.word}
         getLetter={getLetter}

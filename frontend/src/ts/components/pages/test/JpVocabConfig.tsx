@@ -1,0 +1,91 @@
+import { For, JSXElement, Show } from "solid-js";
+
+import { getConfig } from "../../../config/store";
+import {
+  BLANK_INTERVALS,
+  getJpVocabSettings,
+  updateJpVocabSettings,
+} from "../../../jpvocab/settings";
+import { JP_VOCAB_LANGUAGE } from "../../../jpvocab/state";
+import { isFocusMode } from "../../../states/test";
+import { isTestFinished } from "../../../test/engine/state";
+import { restartTest } from "../../../test/test-logic";
+import { Button } from "../../common/Button";
+
+function ConfigButton(props: {
+  active: boolean;
+  onClick: () => void;
+  text: string;
+}): JSXElement {
+  return (
+    <Button
+      variant="text"
+      class="px-2 py-1"
+      text={props.text}
+      active={props.active}
+      onClick={() => props.onClick()}
+    />
+  );
+}
+
+/** japanese vocab options, under the test config while the language is on. */
+export function JpVocabConfig(): JSXElement {
+  const set = (patch: Parameters<typeof updateJpVocabSettings>[0]): void => {
+    updateJpVocabSettings(patch);
+    void restartTest();
+  };
+  return (
+    <Show
+      when={
+        getConfig.language === JP_VOCAB_LANGUAGE &&
+        !isFocusMode() &&
+        !isTestFinished()
+      }
+    >
+      <div
+        class="jpVocabConfig mx-auto mt-2 flex w-max flex-wrap items-center justify-center gap-2 rounded bg-sub-alt px-3 py-1 text-xs text-sub"
+        data-ui-element="jpVocabConfig"
+      >
+        <span>blanks every</span>
+        <For each={BLANK_INTERVALS}>
+          {(interval) => (
+            <ConfigButton
+              active={getJpVocabSettings().blankInterval === interval}
+              onClick={() => set({ blankInterval: interval })}
+              text={interval === 0 ? "off" : `~${interval}`}
+            />
+          )}
+        </For>
+        <span class="mx-1">|</span>
+        <ConfigButton
+          active={getJpVocabSettings().blankEnglish}
+          onClick={() =>
+            set({ blankEnglish: !getJpVocabSettings().blankEnglish })
+          }
+
+          text="english"
+        />
+        <ConfigButton
+          active={getJpVocabSettings().blankKanji}
+          onClick={() => set({ blankKanji: !getJpVocabSettings().blankKanji })}
+
+          text="kanji"
+        />
+        <span class="mx-1">|</span>
+        <ConfigButton
+          active={getJpVocabSettings().showTranslation}
+          onClick={() =>
+            updateJpVocabSettings({
+              showTranslation: !getJpVocabSettings().showTranslation,
+            })
+          }
+
+          text="translation"
+        />
+        <span class="ml-2 opacity-60">
+          {getConfig.mode === "words" ? "words = sentences" : ""}
+        </span>
+      </div>
+    </Show>
+  );
+}

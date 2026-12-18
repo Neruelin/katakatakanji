@@ -22,6 +22,7 @@ import { Fa } from "../../../common/Fa";
 import { UserFlags } from "../../../common/UserFlags";
 import { ResultButtons } from "./ResultButtons";
 import { ResultChart } from "./ResultChart";
+import { ResultJpVocab } from "./ResultJpVocab";
 import { ResultMainStats } from "./ResultMainStats";
 import { ResultReplay } from "./ResultReplay";
 import { ResultSecondaryStats } from "./ResultSecondaryStats";
@@ -95,6 +96,7 @@ export function TestResult(props: {
                 />
               </div>
               <ResultSecondaryStats result={test().completedEvent} />
+              <ResultJpVocab />
               <ResultWordsHistory eventLog={test().eventLog} />
               <ResultReplay />
               <RetrySavingButton />
