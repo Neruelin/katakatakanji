@@ -2,7 +2,8 @@ import { createSignal } from "solid-js";
 import { cachedFetchJson } from "../utils/json-data";
 import {
   buildDisplay,
-  selectBlanks,
+  hasKanji,
+  type BlankChoice,
   type BlankKind,
   type Corpus,
   type Sentence,
@@ -67,20 +68,59 @@ function pickSentence(): Sentence {
   return picked;
 }
 
+// content words left until the next blank, across the sentences of a test
+let blankCountdown = 0;
+
+function nextBlankGap(interval: number, random: () => number): number {
+  // +-1 jitter, so the blanks don't fall into a rhythm
+  const jitter = interval > 2 ? Math.floor(random() * 3) - 1 : 0;
+  return Math.max(1, interval + jitter);
+}
+
+function usableBlankKinds(token: Token, kinds: BlankKind[]): BlankKind[] {
+  return kinds.filter((kind) =>
+    kind === "kanji"
+      ? hasKanji(token.surface)
+      : (token.gloss ?? "").trim() !== "",
+  );
+}
+
+/**
+ * Blanks every ~interval content words, counted across the sentences of the
+ * test (the engine's selectBlanks restarts per sentence).
+ */
+export function chooseBlanks(
+  tokens: readonly Token[],
+  interval: number,
+  kinds: BlankKind[],
+  random: () => number = Math.random,
+): BlankChoice[] {
+  return tokens.map((token): BlankChoice => {
+    if (interval <= 0 || !token.blankable) return { mode: "normal" };
+    const usable = usableBlankKinds(token, kinds);
+    if (usable.length === 0) return { mode: "normal" };
+    blankCountdown--;
+    if (blankCountdown > 0) return { mode: "normal" };
+    blankCountdown = nextBlankGap(interval, random);
+    return { mode: usable[Math.floor(random() * usable.length)] as BlankKind };
+  });
+}
+
+/** A new test: the first blank comes within the first interval words. */
+export function resetBlankCountdown(
+  interval: number,
+  random: () => number = Math.random,
+): void {
+  blankCountdown = interval <= 0 ? 0 : 1 + Math.floor(random() * interval);
+}
+
 function planSentence(): number {
   const sentence = pickSentence();
   const settings = getJpVocabSettings();
   const kinds: BlankKind[] = [];
   if (settings.blankEnglish) kinds.push("english");
   if (settings.blankKanji) kinds.push("kanji");
-  const blanks =
-    settings.blankInterval > 0
-      ? selectBlanks(sentence.tokens, {
-          interval: settings.blankInterval,
-          kinds,
-          seed: Math.floor(Math.random() * 2 ** 31),
-        })
-      : undefined;
+  const blanks = chooseBlanks(sentence.tokens, settings.blankInterval, kinds);
   const display = buildDisplay(sentence, blanks);
   const ordinal = sentenceCount++;
   sentence.tokens.forEach((token, tokenIndex) => {
@@ -121,6 +161,7 @@ export async function resetJpVocabWords(options: {
   sentenceCount = 0;
   plannedTotal = undefined;
   plannedSentences = undefined;
+  resetBlankCountdown(getJpVocabSettings().blankInterval);
   setWordsVersion((v) => v + 1);
   const { sentences } = options;
   if (sentences === undefined || sentences <= 0) return undefined;
