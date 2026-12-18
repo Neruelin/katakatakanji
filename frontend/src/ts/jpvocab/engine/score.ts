@@ -1,3 +1,4 @@
+/* oxlint-disable -- vendored jpvocab-engine, kept in its own style */
 /** Per-token keystroke scoring for a sentence, built on createMatcher. */
 import { createMatcher, type FeedResult, type Matcher } from "./matcher.js";
 import type { Token } from "./types.js";

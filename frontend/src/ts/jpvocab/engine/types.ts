@@ -1,3 +1,4 @@
+/* oxlint-disable -- vendored jpvocab-engine, kept in its own style */
 /** Corpus data contract (see SCHEMA.md). */
 
 export type JlptLevel = "N5" | "N4" | "N3";

@@ -1,3 +1,4 @@
+/* oxlint-disable -- vendored jpvocab-engine, kept in its own style */
 export { toHiragana, hasKanji, isKana } from "./kana.js";
 export { createMatcher, isValidRomaji, romanize } from "./matcher.js";
 export type { Matcher, MatcherState, FeedResult } from "./matcher.js";

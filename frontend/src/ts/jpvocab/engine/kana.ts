@@ -1,3 +1,4 @@
+/* oxlint-disable -- vendored jpvocab-engine, kept in its own style */
 /**
  * Kana utilities and the romaji tables used by the matcher.
  * Plain ESM, no runtime dependencies, no Node APIs.

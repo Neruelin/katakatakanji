@@ -1,3 +1,4 @@
+/* oxlint-disable -- vendored jpvocab-engine, kept in its own style */
 /**
  * Quiz-blank selection and per-token display info.
  */

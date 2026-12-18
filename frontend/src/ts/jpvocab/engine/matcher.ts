@@ -1,3 +1,4 @@
+/* oxlint-disable -- vendored jpvocab-engine, kept in its own style */
 /**
  * Target-aware romaji matcher, in the style of Japanese typing games.
  *
