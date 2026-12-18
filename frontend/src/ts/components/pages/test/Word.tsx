@@ -11,8 +11,9 @@ import type { RenderedWord } from "../../../states/words-render";
 import type { WordRegistry } from "./word-registry";
 
 import { getConfig } from "../../../config/store";
+import { getGlossInfo } from "../../../jpvocab/gloss";
 import { getJpColumns, type JpColumn } from "../../../jpvocab/layout";
-import { getJpWord } from "../../../jpvocab/state";
+import { getJpWord, setGlossPopup } from "../../../jpvocab/state";
 import { cn } from "../../../utils/cn";
 import { JpWordAnnotation } from "./JpWordAnnotation";
 import { JpWordRomaji } from "./JpWordRomaji";
@@ -92,6 +93,24 @@ export function Word(props: {
         jp: jpWord() !== undefined,
         jpBlank: jpWord()?.display.isBlank === true && !props.word.isTyped,
       })}
+      // japanese vocab: click a word for its meaning. mousedown keeps the
+      // focus in the words input, so typing carries on
+      onMouseDown={(e) => {
+        if (jpWord() !== undefined) e.preventDefault();
+      }}
+      onClick={(e) => {
+        const jp = jpWord();
+        if (jp === undefined) return;
+        const info = getGlossInfo(jp, props.word.isTyped);
+        if (info === null) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        setGlossPopup({
+          index: props.word.index,
+          info,
+          x: rect.left + rect.width / 2,
+          y: rect.bottom,
+        });
+      }}
     >
       <Show
         when={jpWord()}
@@ -114,6 +133,9 @@ export function Word(props: {
       >
         {(jp) => (
           <div class="jpCols">
+            <Show when={jp().leading !== ""}>
+              <span class="jpPunct">{jp().leading}</span>
+            </Show>
             <Index
               each={getJpColumns(jp(), props.word.isTyped, letters().length)}
             >
@@ -126,6 +148,9 @@ export function Word(props: {
                 />
               )}
             </Index>
+            <Show when={jp().trailing !== ""}>
+              <span class="jpPunct">{jp().trailing}</span>
+            </Show>
           </div>
         )}
       </Show>

@@ -12,6 +12,7 @@ import {
 } from "./engine";
 import { getJpVocabSettings } from "./settings";
 import { foldPunctuation } from "./punctuation";
+import type { GlossInfo } from "./gloss";
 import { getTestSettings } from "../test/engine/test-settings";
 
 export const JP_VOCAB_LANGUAGE = "japanese_vocab";
@@ -217,7 +218,18 @@ export function addWrongKey(index: number): number {
 }
 
 export function resetJpVocabTypingState(): void {
+  setGlossPopup(null);
   setWrongKeys({});
   setPendingRomaji({ index: -1, romaji: "" });
   setHint({ index: -1, romaji: "" });
 }
+
+/** The open click-to-translate popup, at the bottom center of its word. */
+export type GlossPopup = {
+  index: number;
+  info: GlossInfo;
+  x: number;
+  y: number;
+};
+const [getGlossPopup, setGlossPopup] = createSignal<GlossPopup | null>(null);
+export { getGlossPopup, setGlossPopup };

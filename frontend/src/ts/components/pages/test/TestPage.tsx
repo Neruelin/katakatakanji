@@ -69,6 +69,7 @@ import { CapsWarning } from "./CapsWarning";
 import { CompositionDisplay } from "./CompositionDisplay";
 import { focusWordsEvent } from "./focus-words";
 import { FunboxTimer } from "./FunboxTimer";
+import { JpGlossPopup } from "./JpGlossPopup";
 import { JpVocabConfig } from "./JpVocabConfig";
 import { JpVocabTranslation } from "./JpVocabTranslation";
 import { LiveStatsMini } from "./live-stats/LiveStatsMini";
@@ -441,6 +442,7 @@ export function TestPage(): JSXElement {
 
         <div>
           <JpVocabTranslation />
+          <JpGlossPopup />
         </div>
         <div>
           <CompositionDisplay />

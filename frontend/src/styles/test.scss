@@ -586,6 +586,15 @@ body.fb-arrows {
   margin: 0.25em 0.3em;
   text-align: center;
 
+  cursor: pointer;
+
+  .jpPunct {
+    align-self: flex-end;
+    color: var(--sub-color);
+  }
+  &.typed .jpPunct {
+    color: var(--text-color);
+  }
   .jpCols {
     display: flex;
     align-items: flex-end;
