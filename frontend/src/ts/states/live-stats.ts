@@ -6,6 +6,7 @@ import { formatTypingSpeed } from "../utils/format";
 import * as TestWords from "../test/engine/test-words";
 import { secondsToString } from "../utils/date-and-time";
 import { getCurrentQuote, isFocusMode } from "./test";
+import { JP_VOCAB_LANGUAGE, getPlannedSentences } from "../jpvocab/state";
 import {
   getActiveWordIndex,
   isTestActive,
@@ -37,8 +38,10 @@ function getTestTimeLimit(): number {
  */
 function getCurrentWordCount(): number {
   if (
-    getTestSettings().mode === "custom" &&
-    getTestSettings().customText.limit.mode === "section"
+    (getTestSettings().mode === "custom" &&
+      getTestSettings().customText.limit.mode === "section") ||
+    // japanese vocab counts sentences, a sentence is a section
+    getTestSettings().language === JP_VOCAB_LANGUAGE
   ) {
     const sectionIndex =
       TestWords.words.get(getActiveWordIndex())?.sectionIndex;
@@ -48,7 +51,12 @@ function getCurrentWordCount(): number {
 }
 
 function getWordsTotal(): number {
-  if (getTestSettings().mode === "words") return getTestSettings().words;
+  if (getTestSettings().mode === "words") {
+    if (getTestSettings().language === JP_VOCAB_LANGUAGE) {
+      return getPlannedSentences() ?? getTestSettings().words;
+    }
+    return getTestSettings().words;
+  }
   if (getTestSettings().mode === "custom") {
     return getTestSettings().customText.limit.value;
   }

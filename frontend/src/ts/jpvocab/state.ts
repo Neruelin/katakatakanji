@@ -96,6 +96,12 @@ function planSentence(): number {
 }
 
 let plannedTotal: number | undefined;
+let plannedSentences: number | undefined;
+
+/** Words mode: the number of sentences the test was planned with. */
+export function getPlannedSentences(): number | undefined {
+  return plannedSentences;
+}
 
 /**
  * New test words. `sentences`: plan that many sentences up front (words
@@ -114,12 +120,14 @@ export async function resetJpVocabWords(options: {
   queue = [];
   sentenceCount = 0;
   plannedTotal = undefined;
+  plannedSentences = undefined;
   setWordsVersion((v) => v + 1);
   const { sentences } = options;
   if (sentences === undefined || sentences <= 0) return undefined;
   let total = 0;
   for (let i = 0; i < sentences; i++) total += planSentence();
   plannedTotal = total;
+  plannedSentences = sentences;
   return total;
 }
 
