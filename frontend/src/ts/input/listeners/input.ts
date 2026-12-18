@@ -18,6 +18,7 @@ import {
 } from "../../test/engine/state";
 import { getCurrentInput } from "../../test/engine/events/data";
 import { areAllWordsGenerated } from "../../test/engine/words-generator";
+import { claimJpVocabInsert } from "../../jpvocab/input";
 
 export async function onBeforeInput(event: InputEvent): Promise<void> {
   if (!(event instanceof InputEvent)) {
@@ -38,6 +39,9 @@ export async function onBeforeInput(event: InputEvent): Promise<void> {
     event.preventDefault();
     return;
   }
+
+  // japanese vocab feeds inserted text through its romaji matcher
+  if (claimJpVocabInsert(event, performance.now())) return;
 
   const inputType = event.inputType;
 

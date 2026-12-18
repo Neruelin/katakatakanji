@@ -86,16 +86,23 @@ function normalizeKey(key: string): string {
   return /^[A-Z]$/.test(key) ? key.toLowerCase() : key;
 }
 
+// keys are claimed in the keydown dispatch (before any await, so the default
+// insert is prevented) and fed in order: scripted typing dispatches many keys
+// in one task
+let queue: Promise<void> = Promise.resolve();
+let queued = 0;
+
 /**
  * Physical keys are romaji: they go through the target aware matcher, the
  * kana it completes are inserted like typed text. A key that fits no
  * romanization of the word is inserted as is, to be counted as a mistake.
- * @returns true if the key was handled
+ * Synchronous: prevents the key's default and queues it.
+ * @returns true if the key was claimed, the caller stops handling it
  */
-export async function handleJpVocabKeydown(
+export function claimJpVocabKeydown(
   event: KeyboardEvent,
   now: number,
-): Promise<boolean> {
+): boolean {
   if (!isJpVocabInputActive()) return false;
   if (event.ctrlKey || event.metaKey || event.altKey) return false;
   // IME: the composition is inserted as kana by the normal input path
@@ -105,37 +112,114 @@ export async function handleJpVocabKeydown(
   if (isTestFinished() || isTestRestarting()) return false;
 
   const key = event.key;
-  const wordIndex = getActiveWordIndex();
-
-  if (key === " ") {
-    // words commit on their own
-    event.preventDefault();
-    return true;
-  }
-
   if (key === "Backspace") {
-    const current =
-      active?.wordIndex === wordIndex
-        ? getMatcher(wordIndex, getCurrentInput())
-        : null;
-    if (current && current.matcher.state().pendingRomaji !== "") {
-      current.matcher.backspace();
-      showPending(wordIndex, current);
-      event.preventDefault();
-      return true;
+    // pending romaji is deleted here, a kana by the normal delete
+    if (queued > 0 || !hasPendingRomaji()) {
+      active = undefined;
+      setPendingRomaji({ index: getActiveWordIndex(), romaji: "" });
+      return false;
     }
-    // a kana is deleted, the matcher restarts from the new input
-    active = undefined;
-    setPendingRomaji({ index: wordIndex, romaji: "" });
+  } else if (key.length !== 1) {
     return false;
   }
 
-  if (key.length !== 1) return false;
   event.preventDefault();
+  // scripted typing still inserts the key: that insert is this key
+  lastClaimedKey = key;
+  setTimeout(() => (lastClaimedKey = null), 0);
+  // words commit on their own
+  if (key === " ") return true;
 
+  enqueue(async () => feedKey(key, now));
+  return true;
+}
+
+let lastClaimedKey: string | null = null;
+
+function enqueue(fn: () => Promise<void>): void {
+  queued++;
+  queue = queue
+    .then(fn)
+    .catch((e: unknown) => console.error(e))
+    .finally(() => queued--);
+}
+
+/**
+ * Text inserted without a claimed keydown (paste, IME commit, automation):
+ * each char goes through the matcher, romaji as keys, kana as kana.
+ */
+export function feedJpVocabText(text: string, now: number): void {
+  for (const char of text) {
+    if (/^[\x21-\x7e]$/.test(char)) {
+      enqueue(async () => feedKey(char, now));
+    } else if (char.trim() !== "") {
+      enqueue(async () => feedKanaChar(char, now));
+    }
+  }
+}
+
+/**
+ * beforeinput of the words input: japanese vocab handles inserted text
+ * itself. A single char right after its own claimed keydown was fed already.
+ * @returns true if handled, the default is prevented
+ */
+export function claimJpVocabInsert(event: InputEvent, now: number): boolean {
+  if (!isJpVocabInputActive() || event.isComposing || isComposing()) {
+    return false;
+  }
+  if (event.inputType !== "insertText" || event.data === null) return false;
+  if (isTestFinished() || isTestRestarting()) return false;
+  event.preventDefault();
+  const data = event.data;
+  if (data === lastClaimedKey) {
+    lastClaimedKey = null;
+    return true;
+  }
+  lastClaimedKey = null;
+  feedJpVocabText(data, now);
+  return true;
+}
+
+async function feedKanaChar(char: string, now: number): Promise<void> {
+  if (isTestFinished() || isTestRestarting()) return;
+  const wordIndex = getActiveWordIndex();
   const input = getCurrentInput();
   const current = getMatcher(wordIndex, input);
-  if (current === null) return true;
+  if (current === null) return;
+  const doneBefore = current.matcher.state().kanaDone.length;
+  const result = current.matcher.feedKana(char);
+  if (!result.accepted) {
+    addWrongKey(wordIndex);
+    await emulateInsertText({ data: char, now });
+    return;
+  }
+  showPending(wordIndex, current);
+  // the target's own script (katakana words typed as hiragana)
+  for (const kana of result.kanaDone.slice(doneBefore)) {
+    await emulateInsertText({ data: kana, now });
+  }
+}
+
+function hasPendingRomaji(): boolean {
+  const wordIndex = getActiveWordIndex();
+  if (active?.wordIndex !== wordIndex) return false;
+  const current = getMatcher(wordIndex, getCurrentInput());
+  return current !== null && current.matcher.state().pendingRomaji !== "";
+}
+
+async function feedKey(key: string, now: number): Promise<void> {
+  if (isTestFinished() || isTestRestarting()) return;
+  const wordIndex = getActiveWordIndex();
+  const input = getCurrentInput();
+  const current = getMatcher(wordIndex, input);
+  if (current === null) return;
+
+  if (key === "Backspace") {
+    current.matcher.backspace();
+    showPending(wordIndex, current);
+    setWordInput(wordIndex, input, "");
+    return;
+  }
 
   const doneBefore = current.matcher.state().kanaDone.length;
   const result = current.matcher.feed(normalizeKey(key));
@@ -149,7 +233,7 @@ export async function handleJpVocabKeydown(
       previous.matcher.feed(normalizeKey(key)).accepted
     ) {
       // eg. "nn" for a word ending in ん: the extra n belongs to it
-      return true;
+      return;
     }
     const wrong = addWrongKey(wordIndex);
     if (wrong >= HINT_AFTER_WRONG_KEYS) {
@@ -160,7 +244,7 @@ export async function handleJpVocabKeydown(
       });
     }
     await emulateInsertText({ data: key, now });
-    return true;
+    return;
   }
 
   const newKana = result.kanaDone.slice(doneBefore);
@@ -171,7 +255,7 @@ export async function handleJpVocabKeydown(
     // romaji toward the next kana: a blocked letter clears
     setWordInput(wordIndex, input, "");
     setFocusMode(true);
-    return true;
+    return;
   }
   for (const char of newKana) {
     await emulateInsertText({ data: char, now });
@@ -179,5 +263,4 @@ export async function handleJpVocabKeydown(
   if (getActiveWordIndex() !== wordIndex) {
     setPendingRomaji({ index: getActiveWordIndex(), romaji: "" });
   }
-  return true;
 }

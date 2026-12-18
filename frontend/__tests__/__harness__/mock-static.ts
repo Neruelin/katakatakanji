@@ -13,12 +13,20 @@ async function readJson<T>(filePath: string): Promise<T> {
 
 vi.mock("../../src/ts/utils/json-data", async (importOriginal) => {
   const original = (await importOriginal()) as any;
+  const originalCachedFetchJson = (
+    original as { cachedFetchJson: (url: string) => Promise<unknown> }
+  ).cachedFetchJson;
 
   // oxlint-disable-next-line typescript/no-unsafe-return
   return {
     ...original,
     getLayout: async (name: string) => readJson(`/layouts/${name}.json`),
     getLanguage: async (name: string) => readJson(`/languages/${name}.json`),
+    // japanese vocab corpus
+    cachedFetchJson: async (url: string): Promise<unknown> =>
+      url.startsWith("/jpvocab/")
+        ? readJson<unknown>(url)
+        : originalCachedFetchJson(url),
     getCurrentLanguage: async (name: string) =>
       readJson(`/languages/${name}.json`),
   };

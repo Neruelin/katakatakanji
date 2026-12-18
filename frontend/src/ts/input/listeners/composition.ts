@@ -1,6 +1,8 @@
 import * as TestLogic from "../../test/test-logic";
 import { setLastInsertCompositionTextData } from "../state";
 import { onInsertText } from "../handlers/insert-text";
+import { getInputElementValue, setInputElementValue } from "../input-element";
+import { feedJpVocabText, isJpVocabInputActive } from "../../jpvocab/input";
 import { logTestEvent } from "../../test/engine/events/data";
 import {
   setComposing,
@@ -73,7 +75,14 @@ export async function onCompositionEnd(event: CompositionEvent): Promise<void> {
 
   const now = performance.now();
 
-  if (event.data !== "") {
+  if (event.data !== "" && isJpVocabInputActive()) {
+    // the committed kana go through the romaji matcher, which inserts them
+    const { inputValue } = getInputElementValue();
+    if (inputValue.endsWith(event.data)) {
+      setInputElementValue(inputValue.slice(0, -event.data.length));
+    }
+    feedJpVocabText(event.data, now);
+  } else if (event.data !== "") {
     await onInsertText({
       data: event.data,
       now,
