@@ -80,6 +80,35 @@ describe("japanese vocab", () => {
     expect(letterStates(1).every((state) => state === "untyped")).toBe(true);
   });
 
+  it("skips punctuation with punctuation off, types it with it on", async () => {
+    const isPunct = (text: string): boolean =>
+      /^[。、？！「」・〜～]+$/.test(text);
+    const off = await renderTestPage({
+      config: {
+        language: "japanese_vocab",
+        mode: "words",
+        words: 3,
+        punctuation: false,
+      },
+    });
+    expect(TestWords.words.get().some((w) => isPunct(w.text))).toBe(false);
+    await off.type(wordRomaji().join(""));
+    await settle(off);
+    expect(off.phase()).toBe("finished");
+    expect(accuracy()).toBe(100);
+    await cleanupTestPage();
+
+    await renderTestPage({
+      config: {
+        language: "japanese_vocab",
+        mode: "words",
+        words: 3,
+        punctuation: true,
+      },
+    });
+    expect(TestWords.words.get().some((w) => isPunct(w.text))).toBe(true);
+  });
+
   it("feeds a multi character insert through the matcher", async () => {
     const page = await renderJpVocab();
 

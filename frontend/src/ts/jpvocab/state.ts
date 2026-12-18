@@ -11,6 +11,8 @@ import {
   type TokenDisplay,
 } from "./engine";
 import { getJpVocabSettings } from "./settings";
+import { foldPunctuation } from "./punctuation";
+import { getTestSettings } from "../test/engine/test-settings";
 
 export const JP_VOCAB_LANGUAGE = "japanese_vocab";
 
@@ -22,6 +24,9 @@ export type JpWord = {
   /** nth sentence of the test, from 0 */
   sentenceOrdinal: number;
   tokenIndex: number;
+  /** punctuation shown around the word but not typed (punctuation off) */
+  leading: string;
+  trailing: string;
 };
 
 let corpus: Corpus | undefined;
@@ -129,16 +134,22 @@ function planSentence(): number {
   const blanks = chooseBlanks(sentence.tokens, settings.blankInterval, kinds);
   const display = buildDisplay(sentence, blanks);
   const ordinal = sentenceCount++;
-  sentence.tokens.forEach((token, tokenIndex) => {
+  const folded = foldPunctuation(
+    sentence.tokens,
+    getTestSettings().punctuation,
+  );
+  for (const { tokenIndex, leading, trailing } of folded) {
     queue.push({
-      token,
+      token: sentence.tokens[tokenIndex] as Token,
       display: display[tokenIndex] as TokenDisplay,
       sentence,
       sentenceOrdinal: ordinal,
       tokenIndex,
+      leading,
+      trailing,
     });
-  });
-  return sentence.tokens.length;
+  }
+  return folded.length;
 }
 
 let plannedTotal: number | undefined;
