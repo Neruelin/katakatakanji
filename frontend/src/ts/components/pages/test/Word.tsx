@@ -11,13 +11,14 @@ import type { RenderedWord } from "../../../states/words-render";
 import type { WordRegistry } from "./word-registry";
 
 import { getConfig } from "../../../config/store";
+import { getJpColumns, type JpColumn } from "../../../jpvocab/layout";
 import { getJpWord } from "../../../jpvocab/state";
 import { cn } from "../../../utils/cn";
 import { JpWordAnnotation } from "./JpWordAnnotation";
 import { JpWordRomaji } from "./JpWordRomaji";
 import { createLetters, createZenLetters } from "./letters";
 import { TypoHints } from "./TypoHints";
-import { WordLetter } from "./WordLetter";
+import { WordLetter, type RenderedLetter } from "./WordLetter";
 
 export type WordStatus = "untyped" | "typed" | "typedIncorrectly";
 
@@ -92,23 +93,42 @@ export function Word(props: {
         jpBlank: jpWord()?.display.isBlank === true && !props.word.isTyped,
       })}
     >
-      <Show when={jpWord()}>
-        <JpWordAnnotation
-          index={props.word.index}
-          isTyped={props.word.isTyped}
-        />
+      <Show
+        when={jpWord()}
+        fallback={
+          <Index each={letters()}>
+            {(letter, i) => {
+              // removed letters are always the last ones
+              onCleanup(() => {
+                letterRefs.length = Math.min(letterRefs.length, i);
+              });
+              return (
+                <WordLetter
+                  letter={letter()}
+                  ref={(el) => (letterRefs[i] = el)}
+                />
+              );
+            }}
+          </Index>
+        }
+      >
+        {(jp) => (
+          <div class="jpCols">
+            <Index
+              each={getJpColumns(jp(), props.word.isTyped, letters().length)}
+            >
+              {(column) => (
+                <JpColumnView
+                  column={column()}
+                  index={props.word.index}
+                  letters={letters()}
+                  letterRefs={letterRefs}
+                />
+              )}
+            </Index>
+          </div>
+        )}
       </Show>
-      <Index each={letters()}>
-        {(letter, i) => {
-          // removed letters are always the last ones
-          onCleanup(() => {
-            letterRefs.length = Math.min(letterRefs.length, i);
-          });
-          return (
-            <WordLetter letter={letter()} ref={(el) => (letterRefs[i] = el)} />
-          );
-        }}
-      </Index>
       <Show when={jpWord()}>
         <JpWordRomaji index={props.word.index} />
       </Show>
@@ -118,6 +138,64 @@ export function Word(props: {
         rendersLettersFromInput={props.rendersLettersFromInput}
         trackLayout={props.trackTypoHintsLayout}
       />
+    </div>
+  );
+}
+
+/**
+ * A japanese vocab column: kana letters small above their kanji (ruby), or
+ * as the main text under an empty row or a blank's prompt.
+ */
+function JpColumnView(props: {
+  column: JpColumn;
+  index: number;
+  letters: RenderedLetter[];
+  letterRefs: HTMLElement[];
+}): JSXElement {
+  const columnLetters = (): RenderedLetter[] =>
+    props.letters.slice(props.column.from, props.column.to);
+  const lettersView = (): JSXElement => (
+    <Index each={columnLetters()}>
+      {(letter, i) => {
+        const index = (): number => props.column.from + i;
+        onCleanup(() => {
+          props.letterRefs.length = Math.min(props.letterRefs.length, index());
+        });
+        return (
+          <WordLetter
+            letter={letter()}
+            ref={(el) => (props.letterRefs[index()] = el)}
+          />
+        );
+      }}
+    </Index>
+  );
+  const baseState = (): string => {
+    const all = columnLetters();
+    if (all.some((l) => l.status === "incorrect")) return "error";
+    if (all.length > 0 && all.every((l) => l.status === "correct")) {
+      return "typed";
+    }
+    return "";
+  };
+  return (
+    <div class={cn("jpCol", { jpRuby: props.column.kind === "ruby" })}>
+      <div class="jpTop">
+        <Show when={props.column.kind === "ruby"}>{lettersView()}</Show>
+        <Show when={props.column.kind === "blank"}>
+          <JpWordAnnotation index={props.index} />
+        </Show>
+      </div>
+      <div class="jpBottom">
+        <Show
+          when={props.column.kind === "ruby" ? props.column : undefined}
+          fallback={lettersView()}
+        >
+          {(ruby) => (
+            <span class={cn("jpBase", baseState())}>{ruby().base}</span>
+          )}
+        </Show>
+      </div>
     </div>
   );
 }
