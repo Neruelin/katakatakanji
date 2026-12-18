@@ -32,6 +32,26 @@ describe("jpvocab blanks", () => {
     expect(modes).toEqual([true, false, true, false, true, false]);
   });
 
+  /** content word blank flags over three sentences, interval exact */
+  function contentBlanks(interval: number): boolean[] {
+    // random 0.99 would add +1 jitter: exact intervals must ignore it
+    const random = (): number => 0.99;
+    resetBlankCountdown(interval, random);
+    return [1, 2, 3].flatMap(() =>
+      chooseBlanks(sentence, interval, ["kanji"], random)
+        .filter((_, i) => i !== 1)
+        .map((b) => b.mode !== "normal"),
+    );
+  }
+
+  it("interval 1 blanks every content word", () => {
+    expect(contentBlanks(1)).toEqual([true, true, true, true, true, true]);
+  });
+
+  it("interval 2 blanks every other content word", () => {
+    expect(contentBlanks(2)).toEqual([true, false, true, false, true, false]);
+  });
+
   it("never blanks particles, and nothing with interval off", () => {
     resetBlankCountdown(1, () => 0);
     expect(chooseBlanks(sentence, 1, ["kanji"])[1]?.mode).toBe("normal");

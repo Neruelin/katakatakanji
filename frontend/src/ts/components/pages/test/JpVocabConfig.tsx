@@ -52,7 +52,13 @@ export function JpVocabConfig(): JSXElement {
             <ConfigButton
               active={getJpVocabSettings().blankInterval === interval}
               onClick={() => set({ blankInterval: interval })}
-              text={interval === 0 ? "off" : `~${interval}`}
+              text={
+                interval === 0
+                  ? "off"
+                  : interval <= 2
+                    ? `${interval}`
+                    : `~${interval}`
+              }
             />
           )}
         </For>

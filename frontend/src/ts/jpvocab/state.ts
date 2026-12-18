@@ -72,7 +72,8 @@ function pickSentence(): Sentence {
 let blankCountdown = 0;
 
 function nextBlankGap(interval: number, random: () => number): number {
-  // +-1 jitter, so the blanks don't fall into a rhythm
+  // 1 and 2 are exact; larger ones get +-1 jitter, so the blanks don't fall
+  // into a rhythm
   const jitter = interval > 2 ? Math.floor(random() * 3) - 1 : 0;
   return Math.max(1, interval + jitter);
 }
@@ -111,7 +112,12 @@ export function resetBlankCountdown(
   interval: number,
   random: () => number = Math.random,
 ): void {
-  blankCountdown = interval <= 0 ? 0 : 1 + Math.floor(random() * interval);
+  // exact intervals start on the first content word
+  if (interval <= 2) {
+    blankCountdown = interval <= 0 ? 0 : 1;
+    return;
+  }
+  blankCountdown = 1 + Math.floor(random() * interval);
 }
 
 function planSentence(): number {

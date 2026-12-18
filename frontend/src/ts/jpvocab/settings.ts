@@ -2,7 +2,7 @@ import { createSignal } from "solid-js";
 import { z } from "zod";
 import { LocalStorageWithSchema } from "../utils/local-storage-with-schema";
 
-export const BLANK_INTERVALS = [0, 3, 5, 8] as const;
+export const BLANK_INTERVALS = [0, 1, 2, 3, 5, 8] as const;
 
 const JpVocabSettingsSchema = z.object({
   /** average number of content words between blanks, 0 = no blanks */
