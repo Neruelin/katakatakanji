@@ -164,10 +164,11 @@ export async function handleJpVocabKeydown(
   }
 
   const newKana = result.kanaDone.slice(doneBefore);
+  // the first key starts the test, even before it completes a kana
+  if (!isTestActive()) TestLogic.startTest(now);
   showPending(wordIndex, current);
   if (newKana === "") {
-    // romaji toward the next kana: the test runs, a blocked letter clears
-    if (!isTestActive()) TestLogic.startTest(now);
+    // romaji toward the next kana: a blocked letter clears
     setWordInput(wordIndex, input, "");
     setFocusMode(true);
     return true;
