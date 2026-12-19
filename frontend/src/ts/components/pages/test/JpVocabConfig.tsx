@@ -88,6 +88,13 @@ export function JpVocabConfig(): JSXElement {
 
           text="translation"
         />
+        <ConfigButton
+          active={getJpVocabSettings().sparks}
+          onClick={() =>
+            updateJpVocabSettings({ sparks: !getJpVocabSettings().sparks })
+          }
+          text="sparks"
+        />
         <span class="ml-2 opacity-60">
           {getConfig.mode === "words" ? "words = sentences" : ""}
         </span>

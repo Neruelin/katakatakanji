@@ -9,6 +9,7 @@ import * as TestWords from "../../test/engine/test-words";
 import type { TestEnd } from "../../test/engine/state";
 import { JP_VOCAB_LANGUAGE, getHint, getJpWord } from "../state";
 import { LEARNING_CONFIG } from "./config";
+import { burstAtWord } from "../sparks";
 import { recordEvent, startFlushTimer, stopFlushTimer } from "./store";
 import {
   isTrackable,
@@ -136,7 +137,10 @@ function isJpVocabTest(): boolean {
 }
 
 function record(events: LearningEvent[]): void {
-  for (const event of events) recordEvent(event);
+  for (const event of events) {
+    recordEvent(event);
+    burstAtWord(event.wordIndex, event.kind);
+  }
 }
 
 /** test-logic startTest: the first keystroke started the test. */

@@ -12,17 +12,27 @@ const JpVocabSettingsSchema = z.object({
   blankKanji: z.boolean(),
   /** faint english translation of the current sentence under the words */
   showTranslation: z.boolean(),
+  /** sparks at a word when its score changes */
+  sparks: z.boolean(),
 });
 export type JpVocabSettings = z.infer<typeof JpVocabSettingsSchema>;
+
+const FALLBACK: JpVocabSettings = {
+  blankInterval: 5,
+  blankEnglish: true,
+  blankKanji: true,
+  showTranslation: true,
+  sparks: true,
+};
 
 const storage = new LocalStorageWithSchema<JpVocabSettings>({
   key: "jpvocabSettings",
   schema: JpVocabSettingsSchema,
-  fallback: {
-    blankInterval: 5,
-    blankEnglish: true,
-    blankKanji: true,
-    showTranslation: true,
+  fallback: FALLBACK,
+  // saves from before a setting existed: keep their values, default the rest
+  migrate: (value) => {
+    const merged = { ...FALLBACK, ...(Array.isArray(value) ? {} : value) };
+    return JpVocabSettingsSchema.safeParse(merged).data ?? FALLBACK;
   },
 });
 
