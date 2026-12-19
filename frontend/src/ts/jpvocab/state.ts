@@ -14,6 +14,10 @@ import { getJpVocabSettings } from "./settings";
 import { foldPunctuation } from "./punctuation";
 import type { GlossInfo } from "./gloss";
 import { getTestSettings } from "../test/engine/test-settings";
+import { LEARNING_CONFIG } from "./learning/config";
+import { drawSentence, type ScoreOf } from "./learning/sampling";
+import { getScore } from "./learning/store";
+import { isTrackable, wordKey } from "./learning/types";
 
 export const JP_VOCAB_LANGUAGE = "japanese_vocab";
 
@@ -44,7 +48,8 @@ export async function loadJpVocabCorpus(): Promise<Corpus> {
 let words: JpWord[] = [];
 let queue: JpWord[] = [];
 let sentenceCount = 0;
-let recentIds: string[] = [];
+// sentence ids drawn in this test (no repeats until the pool runs out)
+const usedSentenceIds = new Set<string>();
 
 // bumped when the words are replaced, the renderer re-reads them
 const [getWordsVersion, setWordsVersion] = createSignal(0);
@@ -61,17 +66,11 @@ export function getAllJpWords(): readonly JpWord[] {
 }
 
 function pickSentence(): Sentence {
-  const sentences = (corpus as Corpus).sentences;
-  let sentence = sentences[Math.floor(Math.random() * sentences.length)];
-  for (let i = 0; i < 50 && recentIds.includes(sentence?.id ?? ""); i++) {
-    sentence = sentences[Math.floor(Math.random() * sentences.length)];
-  }
-  const picked = sentence as Sentence;
-  recentIds.push(picked.id);
-  if (recentIds.length > Math.min(30, Math.floor(sentences.length / 2))) {
-    recentIds.shift();
-  }
-  return picked;
+  return drawSentence(
+    (corpus as Corpus).sentences,
+    usedSentenceIds,
+    getScore,
+  ) as Sentence;
 }
 
 // content words left until the next blank, across the sentences of a test
@@ -93,23 +92,53 @@ function usableBlankKinds(token: Token, kinds: BlankKind[]): BlankKind[] {
 }
 
 /**
+ * The token forced to a blank: the first highest-scoring trackable token with
+ * a usable blank kind, if its score reaches guaranteeBlankMinScore.
+ */
+export function guaranteedBlankIndex(
+  tokens: readonly Token[],
+  kinds: BlankKind[],
+  scoreOf: ScoreOf = getScore,
+): number | undefined {
+  let best: number | undefined;
+  let bestScore = -Infinity;
+  tokens.forEach((token, i) => {
+    if (!isTrackable(token)) return;
+    if (usableBlankKinds(token, kinds).length === 0) return;
+    const score = scoreOf(wordKey(token));
+    if (score > bestScore) {
+      best = i;
+      bestScore = score;
+    }
+  });
+  return bestScore >= LEARNING_CONFIG.guaranteeBlankMinScore ? best : undefined;
+}
+
+/**
  * Blanks every ~interval content words, counted across the sentences of the
- * test (the engine's selectBlanks restarts per sentence).
+ * test (the engine's selectBlanks restarts per sentence), plus the sentence's
+ * least familiar word (guaranteedBlankIndex), which leaves the countdown as is.
  */
 export function chooseBlanks(
   tokens: readonly Token[],
   interval: number,
   kinds: BlankKind[],
   random: () => number = Math.random,
+  scoreOf: ScoreOf = getScore,
 ): BlankChoice[] {
-  return tokens.map((token): BlankChoice => {
+  const forced =
+    interval > 0 ? guaranteedBlankIndex(tokens, kinds, scoreOf) : undefined;
+  return tokens.map((token, i): BlankChoice => {
     if (interval <= 0 || !token.blankable) return { mode: "normal" };
     const usable = usableBlankKinds(token, kinds);
     if (usable.length === 0) return { mode: "normal" };
+    const pick = (): BlankChoice => ({
+      mode: usable[Math.floor(random() * usable.length)] as BlankKind,
+    });
     blankCountdown--;
-    if (blankCountdown > 0) return { mode: "normal" };
+    if (blankCountdown > 0) return i === forced ? pick() : { mode: "normal" };
     blankCountdown = nextBlankGap(interval, random);
-    return { mode: usable[Math.floor(random() * usable.length)] as BlankKind };
+    return pick();
   });
 }
 
@@ -177,6 +206,7 @@ export async function resetJpVocabWords(options: {
   words = [];
   queue = [];
   sentenceCount = 0;
+  usedSentenceIds.clear();
   plannedTotal = undefined;
   plannedSentences = undefined;
   resetBlankCountdown(getJpVocabSettings().blankInterval);
