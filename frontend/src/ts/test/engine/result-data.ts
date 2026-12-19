@@ -13,7 +13,9 @@ import {
 } from "../../states/test";
 import * as Misc from "../../utils/misc";
 import * as Strings from "../../utils/strings";
+import { JP_VOCAB_LANGUAGE } from "../../jpvocab/state";
 import {
+  getAccuracy,
   getBurstHistory,
   getDateBasedTestDurationMs,
   getErrorCountHistory,
@@ -176,6 +178,17 @@ function buildCompletedEvent(eventLog: EventLog): CompletedResult {
   }
 
   const stats = getResultStats(eventLog);
+  // japanese vocab stops on every wrong key, so no wrong char stays in the
+  // input to count: count the stopped keys (the jpvocab wrong keys) instead
+  const charStats: typeof stats.charStats =
+    getTestSettings().language === JP_VOCAB_LANGUAGE
+      ? [
+          stats.charStats[0],
+          getAccuracy(eventLog).incorrect,
+          stats.charStats[2],
+          stats.charStats[3],
+        ]
+      : stats.charStats;
 
   const chartData = {
     wpm: getWpmHistory(eventLog),
@@ -187,7 +200,7 @@ function buildCompletedEvent(eventLog: EventLog): CompletedResult {
   const completedEvent: CompletedResult = {
     wpm: stats.wpm,
     rawWpm: stats.rawWpm,
-    charStats: stats.charStats,
+    charStats,
     charTotal: stats.charTotal,
     acc: stats.acc,
     language: language,

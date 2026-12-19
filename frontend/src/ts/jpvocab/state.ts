@@ -209,7 +209,22 @@ const [getHint, setHint] = createSignal<{ index: number; romaji: string }>({
   romaji: "",
 });
 
-export { getWrongKeys, getPendingRomaji, setPendingRomaji, getHint, setHint };
+// words whose romaji hint was shown (because of mistakes), by word index
+const [getHintShown, setHintShown] = createSignal<Record<number, true>>({});
+
+/**
+ * Per occurrence, by test word index: `getWrongKeys()[i]` the wrong keys on
+ * word i (undefined = none), `getHintShown()[i]` / `wasHintShown(i)` whether
+ * its hint appeared. Every wrong key is also a Monkeytype incorrect input.
+ */
+export {
+  getWrongKeys,
+  getHintShown,
+  getPendingRomaji,
+  setPendingRomaji,
+  getHint,
+  setHint,
+};
 
 export function addWrongKey(index: number): number {
   const count = (getWrongKeys()[index] ?? 0) + 1;
@@ -217,9 +232,19 @@ export function addWrongKey(index: number): number {
   return count;
 }
 
+export function markHintShown(index: number): void {
+  if (getHintShown()[index] === true) return;
+  setHintShown((prev) => ({ ...prev, [index]: true }));
+}
+
+export function wasHintShown(index: number): boolean {
+  return getHintShown()[index] === true;
+}
+
 export function resetJpVocabTypingState(): void {
   setGlossPopup(null);
   setWrongKeys({});
+  setHintShown({});
   setPendingRomaji({ index: -1, romaji: "" });
   setHint({ index: -1, romaji: "" });
 }

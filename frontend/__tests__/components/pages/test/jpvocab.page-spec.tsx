@@ -1,9 +1,11 @@
 import { getAccuracy } from "@monkeytype/event-log/stats";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { getInputElement } from "../../../../src/ts/input/input-element";
 import { romanize } from "../../../../src/ts/jpvocab/engine";
+import { getHintShown, getWrongKeys } from "../../../../src/ts/jpvocab/state";
 import { buildEventLog } from "../../../../src/ts/test/engine/events/data";
+import { buildResultData } from "../../../../src/ts/test/engine/result-data";
 import * as TestWords from "../../../../src/ts/test/engine/test-words";
 import {
   cleanupTestPage,
@@ -11,7 +13,10 @@ import {
   type TestPageHarness,
 } from "../../../__harness__/test-page";
 
-afterEach(async () => cleanupTestPage());
+afterEach(async () => {
+  vi.restoreAllMocks();
+  await cleanupTestPage();
+});
 
 async function renderJpVocab(): Promise<TestPageHarness> {
   return renderTestPage({
@@ -37,6 +42,28 @@ function letterStates(index: number): string[] {
 
 function accuracy(): number | null {
   return getAccuracy(buildEventLog()).percentage;
+}
+
+/** Types `text` per key, or as one insertText (paste, IME, automation). */
+async function feed(
+  page: TestPageHarness,
+  text: string,
+  multi: boolean,
+): Promise<void> {
+  if (!multi) {
+    await page.type(text);
+    return;
+  }
+  const input = getInputElement();
+  input.focus();
+  input.dispatchEvent(
+    new InputEvent("beforeinput", {
+      inputType: "insertText",
+      data: text,
+      bubbles: true,
+      cancelable: true,
+    }),
+  );
 }
 
 /** Lets the queued romaji feed settle. */
@@ -127,5 +154,68 @@ describe("japanese vocab", () => {
 
     expect(page.phase()).toBe("finished");
     expect(accuracy()).toBe(100);
+  });
+
+  describe.each([false, true])("wrong keys (multi char %s)", (multi) => {
+    // every sentence is s0388: その本はいくらですか？
+    const renderFixed = async (
+      punctuation: boolean,
+    ): Promise<TestPageHarness> => {
+      vi.spyOn(Math, "random").mockReturnValue(387.5 / 1200);
+      return renderTestPage({
+        config: {
+          language: "japanese_vocab",
+          mode: "time",
+          time: 30,
+          punctuation,
+        },
+      });
+    };
+
+    it("swallows a key for skipped punctuation (punctuation off)", async () => {
+      const page = await renderFixed(false);
+      // "." for the ？ folded into か, then a real mistake on the next その
+      for (const part of [
+        "sonohonhaikuradesuka.",
+        "sonohonhai",
+        "kuradesuka?",
+      ]) {
+        await feed(page, part, multi);
+        await settle(page);
+      }
+      await feed(page, "qsono", multi);
+      await settle(page);
+
+      // words: その本はいくらですか ×2 (0-11), その = 12
+      expect(getWrongKeys()).toEqual({ 12: 1 });
+      expect(getHintShown()).toEqual({});
+      expect(getAccuracy(buildEventLog()).incorrect).toBe(1);
+    });
+
+    it("charges a wrong key to the active word (punctuation on)", async () => {
+      const page = await renderFixed(true);
+      await feed(page, "sonohonhaikuradesuka?", multi);
+      await settle(page);
+      await feed(page, "qsonohonhaiqqkura", multi);
+      await settle(page);
+
+      // その本はいくらですか？ = 0-6: q on その (7), qq on いくら (10)
+      expect(getWrongKeys()).toEqual({ 7: 1, 10: 2 });
+      expect(getHintShown()).toEqual({ 10: true });
+      expect(getAccuracy(buildEventLog()).incorrect).toBe(3);
+    });
+  });
+
+  it("counts the wrong keys as incorrect characters", async () => {
+    const page = await renderJpVocab();
+    const [first, ...rest] = wordRomaji();
+
+    await page.type(`q${first}${rest.join("")}`);
+    await settle(page);
+
+    expect(page.phase()).toBe("finished");
+    const result = buildResultData(buildEventLog(), { type: "completed" });
+    expect(result.completedEvent.charStats[1]).toBe(1);
+    expect(getWrongKeys()).toEqual({ 0: 1 });
   });
 });

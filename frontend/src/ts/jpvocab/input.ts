@@ -18,6 +18,8 @@ import {
   addWrongKey,
   getHint,
   closeGlossPopup,
+  getJpWord,
+  markHintShown,
   setHint,
   setPendingRomaji,
 } from "./state";
@@ -193,6 +195,7 @@ async function feedKanaChar(char: string, now: number): Promise<void> {
   const doneBefore = current.matcher.state().kanaDone.length;
   const result = current.matcher.feedKana(char);
   if (!result.accepted) {
+    if (input === "" && isFoldedPunctuation(wordIndex, char)) return;
     addWrongKey(wordIndex);
     await emulateInsertText({ data: char, now });
     return;
@@ -209,6 +212,17 @@ function hasPendingRomaji(): boolean {
   if (active?.wordIndex !== wordIndex) return false;
   const current = getMatcher(wordIndex, getCurrentInput());
   return current !== null && current.matcher.state().pendingRomaji !== "";
+}
+
+// punctuation off: the punctuation shown between the word before and this one
+// isn't typed, a punctuation key for it (eg. "." or "?" after "ですか？") at
+// the start of the word is swallowed, not a mistake of this word
+function isFoldedPunctuation(wordIndex: number, char: string): boolean {
+  const text =
+    (getJpWord(wordIndex - 1)?.trailing ?? "") +
+    (getJpWord(wordIndex)?.leading ?? "");
+  if (text === "") return false;
+  return text.includes(char) || /^[!-/:-@[-`{-~]$/.test(char);
 }
 
 async function feedKey(key: string, now: number): Promise<void> {
@@ -239,6 +253,9 @@ async function feedKey(key: string, now: number): Promise<void> {
       // eg. "nn" for a word ending in ん: the extra n belongs to it
       return;
     }
+    if (atWordStart && isFoldedPunctuation(wordIndex, key)) {
+      return;
+    }
     const wrong = addWrongKey(wordIndex);
     if (wrong >= HINT_AFTER_WRONG_KEYS) {
       const state = current.matcher.state();
@@ -246,6 +263,7 @@ async function feedKey(key: string, now: number): Promise<void> {
         index: wordIndex,
         romaji: state.pendingRomaji + current.matcher.suggestedRomaji(),
       });
+      markHintShown(wordIndex);
     }
     await emulateInsertText({ data: key, now });
     return;
