@@ -21,6 +21,7 @@ import {
   setHint,
   setPendingRomaji,
 } from "./state";
+import { noteJpVocabKey } from "./learning/events";
 
 /** wrong keys on a word before its romaji is hinted */
 const HINT_AFTER_WRONG_KEYS = 2;
@@ -192,6 +193,7 @@ async function feedKanaChar(char: string, now: number): Promise<void> {
   if (current === null) return;
   const doneBefore = current.matcher.state().kanaDone.length;
   const result = current.matcher.feedKana(char);
+  noteJpVocabKey(wordIndex, result.accepted, now);
   if (!result.accepted) {
     addWrongKey(wordIndex);
     await emulateInsertText({ data: char, now });
@@ -239,6 +241,7 @@ async function feedKey(key: string, now: number): Promise<void> {
       // eg. "nn" for a word ending in ん: the extra n belongs to it
       return;
     }
+    noteJpVocabKey(wordIndex, false, now);
     const wrong = addWrongKey(wordIndex);
     if (wrong >= HINT_AFTER_WRONG_KEYS) {
       const state = current.matcher.state();
@@ -254,6 +257,7 @@ async function feedKey(key: string, now: number): Promise<void> {
   const newKana = result.kanaDone.slice(doneBefore);
   // the first key starts the test, even before it completes a kana
   if (!isTestActive()) TestLogic.startTest(now);
+  noteJpVocabKey(wordIndex, true, now);
   showPending(wordIndex, current);
   if (newKana === "") {
     // romaji toward the next kana: a blocked letter clears
