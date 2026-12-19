@@ -130,6 +130,7 @@ import { getLiveCachedAccuracy } from "./engine/events/live-cache";
 import { resetModifierState } from "../states/modifiers";
 import { nthElementFromArray } from "../utils/arrays";
 import { appendRenderedWord } from "../states/words-render";
+import * as JpVocabEvents from "../jpvocab/learning/events";
 
 let slowTimerNotificationIds: number[] = [];
 
@@ -166,6 +167,7 @@ export function startTest(now: number): boolean {
     onFail: fail,
   });
   setFocusMode(true);
+  JpVocabEvents.onJpVocabTestStart(now);
   return true;
 }
 
@@ -183,6 +185,7 @@ function recordIncompleteTest(): void {
 }
 
 function resetTestState(): void {
+  JpVocabEvents.onJpVocabTestReset();
   Engine.reset();
   resetModifierState();
   Replay.pauseReplay();
@@ -740,6 +743,7 @@ export function finish(end: TestEnd = { type: "completed" }): void {
   }
   setTestFocusState("focused");
   Engine.finish(end);
+  JpVocabEvents.onJpVocabTestEnd(end);
 }
 
 const sarcasticMessages = [
