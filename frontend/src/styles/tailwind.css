@@ -53,6 +53,13 @@
   }
 }
 
+/* jpvocab familiarity scale, the same in every theme. static: used from
+   test.scss, not by a utility, so tailwind would drop them otherwise */
+@theme static {
+  --color-jp-familiar: oklch(75% 0.17 145);
+  --color-jp-unfamiliar: oklch(65% 0.21 25);
+}
+
 @utility rounded-double {
   border-radius: calc(var(--roundness) * 2);
 }

@@ -16,6 +16,8 @@ export type ScoreChange = { before: number; after: number };
 export type FamiliarityStore = {
   recordEvent(event: LearningEvent): void;
   getScore(key: WordKey): number;
+  /** whether the word has a saved score or a pending event */
+  hasScore(key: WordKey): boolean;
   flush(): void;
   startFlushTimer(): void;
   stopFlushTimer(): void;
@@ -113,6 +115,9 @@ export function createFamiliarityStore(deps: StoreDeps): FamiliarityStore {
       pending.push(event);
     },
     getScore,
+    hasScore(key) {
+      return key in loaded() || pending.some((e) => e.key === key);
+    },
     flush,
     startFlushTimer() {
       if (timer !== undefined) return;
@@ -172,6 +177,11 @@ export function recordEvent(event: LearningEvent): void {
 /** Score incl. pending deltas, clamped to [minScore, maxScore]. */
 export function getScore(key: WordKey): number {
   return store.getScore(key);
+}
+
+/** Whether the word has a saved score or a pending event. */
+export function hasScore(key: WordKey): boolean {
+  return store.hasScore(key);
 }
 
 /** Apply pending deltas and write localStorage once. */

@@ -13,6 +13,8 @@ import type { WordRegistry } from "./word-registry";
 import { getConfig } from "../../../config/store";
 import { getGlossInfo } from "../../../jpvocab/gloss";
 import { getJpColumns, type JpColumn } from "../../../jpvocab/layout";
+import { unfamiliarityOf } from "../../../jpvocab/learning/color";
+import { getScore, hasScore } from "../../../jpvocab/learning/store";
 import { getJpWord, setGlossPopup } from "../../../jpvocab/state";
 import { cn } from "../../../utils/cn";
 import { JpWordAnnotation } from "./JpWordAnnotation";
@@ -58,6 +60,13 @@ export function Word(props: {
   // japanese vocab: a token, its kana typed under its kanji or blank prompt
   const jpWord = (): ReturnType<typeof getJpWord> =>
     props.rendersLettersFromInput ? undefined : getJpWord(props.word.index);
+  // 0 familiar .. 1 unfamiliar, for scored words: tints the word's text
+  const unfamiliarity = (): number | undefined => {
+    const jp = jpWord();
+    return jp === undefined
+      ? undefined
+      : unfamiliarityOf(jp.token, { getScore, hasScore });
+  };
   let wordRef: HTMLDivElement | undefined;
   // the rendered letters in order, filled by their refs
   const letterRefs: HTMLElement[] = [];
@@ -92,7 +101,10 @@ export function Word(props: {
         "[unicode-bidi:bidi-override]": props.word.direction !== undefined,
         jp: jpWord() !== undefined,
         jpBlank: jpWord()?.display.isBlank === true && !props.word.isTyped,
+        jpScored: unfamiliarity() !== undefined,
       })}
+      // a per-word number Tailwind can't express: the jpScored color mix
+      style={unfamiliarityStyle(unfamiliarity())}
       // japanese vocab: click a word for its meaning. mousedown keeps the
       // focus in the words input, so typing carries on
       onMouseDown={(e) => {
@@ -163,6 +175,13 @@ export function Word(props: {
       />
     </div>
   );
+}
+
+function unfamiliarityStyle(
+  value: number | undefined,
+): Record<string, string> | undefined {
+  if (value === undefined) return undefined;
+  return { "--jp-unfamiliarity": `${Math.round(value * 100)}%` };
 }
 
 /**

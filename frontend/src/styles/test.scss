@@ -661,6 +661,24 @@ body.fb-arrows {
       opacity: 1;
     }
   }
+  // a scored word's untyped text: green (familiar) to red (unfamiliar),
+  // through yellow. --jp-unfamiliarity is set per word, 0% to 100%
+  &.jpScored {
+    --jp-familiarity-color: color-mix(
+      in oklch,
+      var(--color-jp-unfamiliar) var(--jp-unfamiliarity),
+      var(--color-jp-familiar)
+    );
+    .jpBase:not(.typed, .error),
+    .jpAnnotation,
+    .jpAnnotation.jpEnglish .jpGloss {
+      color: var(--jp-familiarity-color);
+    }
+    // a blank's letters stay hidden
+    &:not(.jpBlank) .jpBottom letter:not(.correct, .incorrect) {
+      color: var(--jp-familiarity-color);
+    }
+  }
   &.jpBlank letter:not(.correct, .incorrect) {
     color: transparent;
     border-bottom-color: var(--sub-color);
