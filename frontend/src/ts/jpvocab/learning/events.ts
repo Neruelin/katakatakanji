@@ -129,6 +129,7 @@ const tracker = new OccurrenceTracker((index) => {
 let running = false;
 // the time of the last key fed: the key that completed the previous word
 let lastKeyAt: number | undefined;
+let lastActiveIndex = 0;
 
 function isJpVocabTest(): boolean {
   return getConfig.language === JP_VOCAB_LANGUAGE && getConfig.mode !== "zen";
@@ -169,6 +170,7 @@ export function onJpVocabTestReset(): void {
   }
   tracker.reset();
   lastKeyAt = undefined;
+  lastActiveIndex = 0;
 }
 
 /** jpvocab input: a key (or kana) on the word, accepted by its matcher or not. */
@@ -186,8 +188,12 @@ createRoot(() => {
   createEffect(
     on(
       getActiveWordIndex,
-      (index, previous) => {
-        if (!running || previous === undefined || index <= previous) return;
+      (index) => {
+        // own previous index: `on` with defer passes undefined on its first
+        // run, which dropped word 0's completion in the first test of a page
+        const previous = lastActiveIndex;
+        lastActiveIndex = index;
+        if (!running || index <= previous) return;
         const now = lastKeyAt ?? performance.now();
         record(tracker.onComplete(index - 1, now));
         record(tracker.onActivate(index, now));
