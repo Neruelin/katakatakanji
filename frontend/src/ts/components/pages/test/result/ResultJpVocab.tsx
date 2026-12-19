@@ -1,5 +1,7 @@
 import { createMemo, For, JSXElement, Show } from "solid-js";
 
+import { getScore, getScoreChanges } from "../../../../jpvocab/learning/store";
+import { wordKey } from "../../../../jpvocab/learning/types";
 import {
   JP_VOCAB_LANGUAGE,
   getAllJpWords,
@@ -17,13 +19,25 @@ type BlankResult = {
   gloss: string;
   wrongKeys: number;
   completed: boolean;
+  /** familiarity score this test, e.g. "50 → 42" */
+  score: string;
 };
+
+function scoreText(
+  key: string,
+  changes: ReturnType<typeof getScoreChanges>,
+): string {
+  const change = changes[key];
+  if (change === undefined) return String(getScore(key));
+  return `${change.before} → ${change.after}`;
+}
 
 /** japanese vocab: the blanks of the test, and which were typed first try. */
 export function ResultJpVocab(): JSXElement {
   const blanks = createMemo<BlankResult[]>(() => {
     if (getTestSettings().language !== JP_VOCAB_LANGUAGE) return [];
     const wrong = getWrongKeys();
+    const changes = getScoreChanges();
     const out: BlankResult[] = [];
     getAllJpWords().forEach((word, index) => {
       if (!word.display.isBlank) return;
@@ -37,6 +51,7 @@ export function ResultJpVocab(): JSXElement {
         gloss: word.token.gloss ?? "",
         wrongKeys: wrong[index] ?? 0,
         completed: input === word.token.reading,
+        score: scoreText(wordKey(word.token), changes),
       });
     });
     return out;
@@ -58,7 +73,7 @@ export function ResultJpVocab(): JSXElement {
           when={blanks().length > 0}
           fallback={<div class="text-xs">no blanks reached</div>}
         >
-          <div class="grid grid-cols-[auto_auto_auto_1fr_auto] items-baseline gap-x-4 gap-y-1">
+          <div class="grid grid-cols-[auto_auto_auto_1fr_auto_auto] items-baseline gap-x-4 gap-y-1">
             <For each={blanks()}>
               {(blank) => {
                 const ok = blank.completed && blank.wrongKeys === 0;
@@ -70,6 +85,12 @@ export function ResultJpVocab(): JSXElement {
                     <span class="text-[1.25em] text-text">{blank.surface}</span>
                     <span>{blank.reading}</span>
                     <span class="text-xs">{blank.gloss}</span>
+                    <span
+                      class="text-right text-xs"
+                      title="familiarity score (higher = less familiar)"
+                    >
+                      {blank.score}
+                    </span>
                     <span
                       class={cn("text-right", ok ? "text-main" : "text-error")}
                       title={`${blank.wrongKeys} wrong keys`}
