@@ -19,4 +19,12 @@ export type {
 } from "./blanks.js";
 export { scoreWord, createSentenceSession } from "./score.js";
 export type { WordScore, SentenceSession } from "./score.js";
-export type { Token, Sentence, Corpus, Pos, JlptLevel } from "./types.js";
+export type {
+  Token,
+  Sentence,
+  Corpus,
+  Pos,
+  JlptLevel,
+  Story,
+  StoryCollection,
+} from "./types.js";

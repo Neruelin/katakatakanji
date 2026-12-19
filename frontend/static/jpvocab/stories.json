@@ -1,0 +1,2069 @@
+{
+  "version": 1,
+  "stories": [
+    {
+      "id": "n5-01",
+      "level": "N5",
+      "title": "雨の日のピクニック",
+      "titleEn": "A rainy-day picnic",
+      "sentences": [
+        {
+          "id": "n5-01-01",
+          "level": "N5",
+          "text": "日曜日、田中さんと公園へ行きました。",
+          "en": "On Sunday, I went to the park with Tanaka.",
+          "tokens": [
+            {
+              "surface": "日曜日",
+              "reading": "にちようび",
+              "pos": "noun",
+              "gloss": "Sunday",
+              "lemma": "日曜日",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "、",
+              "reading": "、",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "田中",
+              "reading": "たなか",
+              "pos": "noun",
+              "gloss": "(name)",
+              "lemma": "田中",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "さん",
+              "reading": "さん",
+              "pos": "other",
+              "gloss": "Mr./Ms. (honorific)",
+              "lemma": "さん",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "と",
+              "reading": "と",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "公園",
+              "reading": "こうえん",
+              "pos": "noun",
+              "gloss": "park",
+              "lemma": "公園",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "へ",
+              "reading": "へ",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "行きました",
+              "reading": "いきました",
+              "pos": "verb",
+              "gloss": "went (polite)",
+              "lemma": "行く",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        },
+        {
+          "id": "n5-01-02",
+          "level": "N5",
+          "text": "お弁当を二つ持っていきました。",
+          "en": "We took two boxed lunches with us.",
+          "tokens": [
+            {
+              "surface": "お弁当",
+              "reading": "おべんとう",
+              "pos": "noun",
+              "gloss": "boxed lunch",
+              "lemma": "弁当",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "を",
+              "reading": "を",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "二つ",
+              "reading": "ふたつ",
+              "pos": "counter",
+              "gloss": "two (things)",
+              "lemma": "二つ",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "持っていきました",
+              "reading": "もっていきました",
+              "pos": "verb",
+              "gloss": "took along (polite)",
+              "lemma": "持っていく",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        },
+        {
+          "id": "n5-01-03",
+          "level": "N5",
+          "text": "でも、昼に雨が降りました。",
+          "en": "But at noon, it started to rain.",
+          "tokens": [
+            {
+              "surface": "でも",
+              "reading": "でも",
+              "pos": "conjunction",
+              "gloss": "but",
+              "lemma": "でも",
+              "jlpt": "N5",
+              "blankable": false
+            },
+            {
+              "surface": "、",
+              "reading": "、",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "昼",
+              "reading": "ひる",
+              "pos": "noun",
+              "gloss": "noon",
+              "lemma": "昼",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "に",
+              "reading": "に",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "雨",
+              "reading": "あめ",
+              "pos": "noun",
+              "gloss": "rain",
+              "lemma": "雨",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "が",
+              "reading": "が",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "降りました",
+              "reading": "ふりました",
+              "pos": "verb",
+              "gloss": "fell (rain, polite)",
+              "lemma": "降る",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        },
+        {
+          "id": "n5-01-04",
+          "level": "N5",
+          "text": "「どうしましょう？」と田中さんが言いました。",
+          "en": "\"What shall we do?\" Tanaka said.",
+          "tokens": [
+            {
+              "surface": "「",
+              "reading": "「",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "どう",
+              "reading": "どう",
+              "pos": "adverb",
+              "gloss": "how, what",
+              "lemma": "どう",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "しましょう",
+              "reading": "しましょう",
+              "pos": "verb",
+              "gloss": "shall (we) do",
+              "lemma": "する",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "？",
+              "reading": "？",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "」",
+              "reading": "」",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "と",
+              "reading": "と",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "田中",
+              "reading": "たなか",
+              "pos": "noun",
+              "gloss": "(name)",
+              "lemma": "田中",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "さん",
+              "reading": "さん",
+              "pos": "other",
+              "gloss": "Mr./Ms. (honorific)",
+              "lemma": "さん",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "が",
+              "reading": "が",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "言いました",
+              "reading": "いいました",
+              "pos": "verb",
+              "gloss": "said (polite)",
+              "lemma": "言う",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        },
+        {
+          "id": "n5-01-05",
+          "level": "N5",
+          "text": "二人は私の家で食べました。",
+          "en": "The two of us ate at my house.",
+          "tokens": [
+            {
+              "surface": "二人",
+              "reading": "ふたり",
+              "pos": "noun",
+              "gloss": "two people",
+              "lemma": "二人",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "は",
+              "reading": "は",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "私",
+              "reading": "わたし",
+              "pos": "pronoun",
+              "gloss": "I, me",
+              "lemma": "私",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "の",
+              "reading": "の",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "家",
+              "reading": "いえ",
+              "pos": "noun",
+              "gloss": "house",
+              "lemma": "家",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "で",
+              "reading": "で",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "食べました",
+              "reading": "たべました",
+              "pos": "verb",
+              "gloss": "ate (polite)",
+              "lemma": "食べる",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        },
+        {
+          "id": "n5-01-06",
+          "level": "N5",
+          "text": "窓の外は雨でしたが、楽しかったです。",
+          "en": "It was raining outside the window, but it was fun.",
+          "tokens": [
+            {
+              "surface": "窓",
+              "reading": "まど",
+              "pos": "noun",
+              "gloss": "window",
+              "lemma": "窓",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "の",
+              "reading": "の",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "外",
+              "reading": "そと",
+              "pos": "noun",
+              "gloss": "outside",
+              "lemma": "外",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "は",
+              "reading": "は",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "雨",
+              "reading": "あめ",
+              "pos": "noun",
+              "gloss": "rain",
+              "lemma": "雨",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "でした",
+              "reading": "でした",
+              "pos": "auxiliary",
+              "gloss": null,
+              "lemma": "です",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "が",
+              "reading": "が",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "、",
+              "reading": "、",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "楽しかった",
+              "reading": "たのしかった",
+              "pos": "adjective",
+              "gloss": "was fun",
+              "lemma": "楽しい",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "です",
+              "reading": "です",
+              "pos": "auxiliary",
+              "gloss": null,
+              "lemma": "です",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        },
+        {
+          "id": "n5-01-07",
+          "level": "N5",
+          "text": "「また来週行きましょう。」",
+          "en": "\"Let's go again next week.\"",
+          "tokens": [
+            {
+              "surface": "「",
+              "reading": "「",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "また",
+              "reading": "また",
+              "pos": "adverb",
+              "gloss": "again",
+              "lemma": "また",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "来週",
+              "reading": "らいしゅう",
+              "pos": "noun",
+              "gloss": "next week",
+              "lemma": "来週",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "行きましょう",
+              "reading": "いきましょう",
+              "pos": "verb",
+              "gloss": "let's go",
+              "lemma": "行く",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "」",
+              "reading": "」",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n4-01",
+      "level": "N4",
+      "title": "カフェのアルバイト",
+      "titleEn": "A part-time job at a café",
+      "sentences": [
+        {
+          "id": "n4-01-01",
+          "level": "N4",
+          "text": "山田さんは先週からカフェでアルバイトを始めました。",
+          "en": "Yamada started a part-time job at a café last week.",
+          "tokens": [
+            {
+              "surface": "山田",
+              "reading": "やまだ",
+              "pos": "noun",
+              "gloss": "(name)",
+              "lemma": "山田",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "さん",
+              "reading": "さん",
+              "pos": "other",
+              "gloss": "Mr./Ms. (honorific)",
+              "lemma": "さん",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "は",
+              "reading": "は",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "先週",
+              "reading": "せんしゅう",
+              "pos": "noun",
+              "gloss": "last week",
+              "lemma": "先週",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "から",
+              "reading": "から",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "カフェ",
+              "reading": "カフェ",
+              "pos": "noun",
+              "gloss": "café",
+              "lemma": "カフェ",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "で",
+              "reading": "で",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "アルバイト",
+              "reading": "アルバイト",
+              "pos": "noun",
+              "gloss": "part-time job",
+              "lemma": "アルバイト",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "を",
+              "reading": "を",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "始めました",
+              "reading": "はじめました",
+              "pos": "verb",
+              "gloss": "started (polite)",
+              "lemma": "始める",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        },
+        {
+          "id": "n4-01-02",
+          "level": "N4",
+          "text": "最初の日、コップを落としてしまいました。",
+          "en": "On the first day, Yamada dropped a glass by accident.",
+          "tokens": [
+            {
+              "surface": "最初",
+              "reading": "さいしょ",
+              "pos": "noun",
+              "gloss": "first",
+              "lemma": "最初",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "の",
+              "reading": "の",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "日",
+              "reading": "ひ",
+              "pos": "noun",
+              "gloss": "day",
+              "lemma": "日",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "、",
+              "reading": "、",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "コップ",
+              "reading": "コップ",
+              "pos": "noun",
+              "gloss": "glass, cup",
+              "lemma": "コップ",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "を",
+              "reading": "を",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "落としてしまいました",
+              "reading": "おとしてしまいました",
+              "pos": "verb",
+              "gloss": "dropped by accident (polite)",
+              "lemma": "落とす",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        },
+        {
+          "id": "n4-01-03",
+          "level": "N4",
+          "text": "「大丈夫？けがはない？」と鈴木さんが聞きました。",
+          "en": "\"Are you OK? Are you hurt?\" Suzuki asked.",
+          "tokens": [
+            {
+              "surface": "「",
+              "reading": "「",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "大丈夫",
+              "reading": "だいじょうぶ",
+              "pos": "adjective",
+              "gloss": "all right",
+              "lemma": "大丈夫",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "？",
+              "reading": "？",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "けが",
+              "reading": "けが",
+              "pos": "noun",
+              "gloss": "injury",
+              "lemma": "けが",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "は",
+              "reading": "は",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "ない",
+              "reading": "ない",
+              "pos": "adjective",
+              "gloss": "there isn't",
+              "lemma": "ない",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "？",
+              "reading": "？",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "」",
+              "reading": "」",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "と",
+              "reading": "と",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "鈴木",
+              "reading": "すずき",
+              "pos": "noun",
+              "gloss": "(name)",
+              "lemma": "鈴木",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "さん",
+              "reading": "さん",
+              "pos": "other",
+              "gloss": "Mr./Ms. (honorific)",
+              "lemma": "さん",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "が",
+              "reading": "が",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "聞きました",
+              "reading": "ききました",
+              "pos": "verb",
+              "gloss": "asked (polite)",
+              "lemma": "聞く",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        },
+        {
+          "id": "n4-01-04",
+          "level": "N3",
+          "text": "鈴木さんは、このカフェで三年働いている先輩です。",
+          "en": "Suzuki is a senior coworker who has worked at this café for three years.",
+          "tokens": [
+            {
+              "surface": "鈴木",
+              "reading": "すずき",
+              "pos": "noun",
+              "gloss": "(name)",
+              "lemma": "鈴木",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "さん",
+              "reading": "さん",
+              "pos": "other",
+              "gloss": "Mr./Ms. (honorific)",
+              "lemma": "さん",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "は",
+              "reading": "は",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "、",
+              "reading": "、",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "この",
+              "reading": "この",
+              "pos": "pronoun",
+              "gloss": "this",
+              "lemma": "この",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "カフェ",
+              "reading": "カフェ",
+              "pos": "noun",
+              "gloss": "café",
+              "lemma": "カフェ",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "で",
+              "reading": "で",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "三年",
+              "reading": "さんねん",
+              "pos": "counter",
+              "gloss": "three years",
+              "lemma": "年",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "働いている",
+              "reading": "はたらいている",
+              "pos": "verb",
+              "gloss": "has been working",
+              "lemma": "働く",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "先輩",
+              "reading": "せんぱい",
+              "pos": "noun",
+              "gloss": "senior colleague",
+              "lemma": "先輩",
+              "jlpt": "N3",
+              "blankable": false
+            },
+            {
+              "surface": "です",
+              "reading": "です",
+              "pos": "auxiliary",
+              "gloss": null,
+              "lemma": "です",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        },
+        {
+          "id": "n4-01-05",
+          "level": "N4",
+          "text": "鈴木さんは親切に仕事を教えてくれました。",
+          "en": "Suzuki kindly taught Yamada the work.",
+          "tokens": [
+            {
+              "surface": "鈴木",
+              "reading": "すずき",
+              "pos": "noun",
+              "gloss": "(name)",
+              "lemma": "鈴木",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "さん",
+              "reading": "さん",
+              "pos": "other",
+              "gloss": "Mr./Ms. (honorific)",
+              "lemma": "さん",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "は",
+              "reading": "は",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "親切に",
+              "reading": "しんせつに",
+              "pos": "adverb",
+              "gloss": "kindly",
+              "lemma": "親切",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "仕事",
+              "reading": "しごと",
+              "pos": "noun",
+              "gloss": "work, job",
+              "lemma": "仕事",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "を",
+              "reading": "を",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "教えてくれました",
+              "reading": "おしえてくれました",
+              "pos": "verb",
+              "gloss": "taught (me) (polite)",
+              "lemma": "教える",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        },
+        {
+          "id": "n4-01-06",
+          "level": "N4",
+          "text": "一週間後、山田さんは一人でレジができるようになりました。",
+          "en": "A week later, Yamada could work the register alone.",
+          "tokens": [
+            {
+              "surface": "一週間",
+              "reading": "いっしゅうかん",
+              "pos": "noun",
+              "gloss": "one week",
+              "lemma": "一週間",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "後",
+              "reading": "ご",
+              "pos": "noun",
+              "gloss": "after, later",
+              "lemma": "後",
+              "jlpt": "N5",
+              "blankable": false
+            },
+            {
+              "surface": "、",
+              "reading": "、",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "山田",
+              "reading": "やまだ",
+              "pos": "noun",
+              "gloss": "(name)",
+              "lemma": "山田",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "さん",
+              "reading": "さん",
+              "pos": "other",
+              "gloss": "Mr./Ms. (honorific)",
+              "lemma": "さん",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "は",
+              "reading": "は",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "一人",
+              "reading": "ひとり",
+              "pos": "noun",
+              "gloss": "alone, one person",
+              "lemma": "一人",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "で",
+              "reading": "で",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "レジ",
+              "reading": "レジ",
+              "pos": "noun",
+              "gloss": "cash register",
+              "lemma": "レジ",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "が",
+              "reading": "が",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "できるようになりました",
+              "reading": "できるようになりました",
+              "pos": "verb",
+              "gloss": "became able to do (polite)",
+              "lemma": "できる",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        },
+        {
+          "id": "n4-01-07",
+          "level": "N5",
+          "text": "「ありがとうございました！」と山田さんは言いました。",
+          "en": "\"Thank you very much!\" Yamada said.",
+          "tokens": [
+            {
+              "surface": "「",
+              "reading": "「",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "ありがとうございました",
+              "reading": "ありがとうございました",
+              "pos": "expression",
+              "gloss": "thank you (polite)",
+              "lemma": "ありがとう",
+              "jlpt": "N5",
+              "blankable": false
+            },
+            {
+              "surface": "！",
+              "reading": "！",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "」",
+              "reading": "」",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "と",
+              "reading": "と",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "山田",
+              "reading": "やまだ",
+              "pos": "noun",
+              "gloss": "(name)",
+              "lemma": "山田",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "さん",
+              "reading": "さん",
+              "pos": "other",
+              "gloss": "Mr./Ms. (honorific)",
+              "lemma": "さん",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "は",
+              "reading": "は",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "言いました",
+              "reading": "いいました",
+              "pos": "verb",
+              "gloss": "said (polite)",
+              "lemma": "言う",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-01",
+      "level": "N3",
+      "title": "なくした財布",
+      "titleEn": "The lost wallet",
+      "sentences": [
+        {
+          "id": "n3-01-01",
+          "level": "N4",
+          "text": "佐藤さんは電車の中で財布をなくしてしまった。",
+          "en": "Sato lost her wallet on the train.",
+          "tokens": [
+            {
+              "surface": "佐藤",
+              "reading": "さとう",
+              "pos": "noun",
+              "gloss": "(name)",
+              "lemma": "佐藤",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "さん",
+              "reading": "さん",
+              "pos": "other",
+              "gloss": "Mr./Ms. (honorific)",
+              "lemma": "さん",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "は",
+              "reading": "は",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "電車",
+              "reading": "でんしゃ",
+              "pos": "noun",
+              "gloss": "train",
+              "lemma": "電車",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "の",
+              "reading": "の",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "中",
+              "reading": "なか",
+              "pos": "noun",
+              "gloss": "inside",
+              "lemma": "中",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "で",
+              "reading": "で",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "財布",
+              "reading": "さいふ",
+              "pos": "noun",
+              "gloss": "wallet",
+              "lemma": "財布",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "を",
+              "reading": "を",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "なくしてしまった",
+              "reading": "なくしてしまった",
+              "pos": "verb",
+              "gloss": "ended up losing",
+              "lemma": "なくす",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        },
+        {
+          "id": "n3-01-02",
+          "level": "N4",
+          "text": "駅員に聞いても、見つからなかった。",
+          "en": "Even when she asked the station staff, it wasn't found.",
+          "tokens": [
+            {
+              "surface": "駅員",
+              "reading": "えきいん",
+              "pos": "noun",
+              "gloss": "station staff",
+              "lemma": "駅員",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "に",
+              "reading": "に",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "聞いても",
+              "reading": "きいても",
+              "pos": "verb",
+              "gloss": "even if (she) asks",
+              "lemma": "聞く",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "、",
+              "reading": "、",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "見つからなかった",
+              "reading": "みつからなかった",
+              "pos": "verb",
+              "gloss": "was not found",
+              "lemma": "見つかる",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        },
+        {
+          "id": "n3-01-03",
+          "level": "N3",
+          "text": "次の日、知らない老人から電話がかかってきた。",
+          "en": "The next day, a call came from an old man she didn't know.",
+          "tokens": [
+            {
+              "surface": "次",
+              "reading": "つぎ",
+              "pos": "noun",
+              "gloss": "next",
+              "lemma": "次",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "の",
+              "reading": "の",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "日",
+              "reading": "ひ",
+              "pos": "noun",
+              "gloss": "day",
+              "lemma": "日",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "、",
+              "reading": "、",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "知らない",
+              "reading": "しらない",
+              "pos": "verb",
+              "gloss": "not know",
+              "lemma": "知る",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "老人",
+              "reading": "ろうじん",
+              "pos": "noun",
+              "gloss": "old person",
+              "lemma": "老人",
+              "jlpt": "N3",
+              "blankable": true
+            },
+            {
+              "surface": "から",
+              "reading": "から",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "電話",
+              "reading": "でんわ",
+              "pos": "noun",
+              "gloss": "phone call",
+              "lemma": "電話",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "が",
+              "reading": "が",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "かかってきた",
+              "reading": "かかってきた",
+              "pos": "verb",
+              "gloss": "came in (a call)",
+              "lemma": "かかってくる",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        },
+        {
+          "id": "n3-01-04",
+          "level": "N3",
+          "text": "「財布を拾ったので、交番に届けておきました。」",
+          "en": "\"I picked up your wallet, so I took it to the police box.\"",
+          "tokens": [
+            {
+              "surface": "「",
+              "reading": "「",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "財布",
+              "reading": "さいふ",
+              "pos": "noun",
+              "gloss": "wallet",
+              "lemma": "財布",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "を",
+              "reading": "を",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "拾った",
+              "reading": "ひろった",
+              "pos": "verb",
+              "gloss": "picked up",
+              "lemma": "拾う",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "ので",
+              "reading": "ので",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "、",
+              "reading": "、",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "交番",
+              "reading": "こうばん",
+              "pos": "noun",
+              "gloss": "police box",
+              "lemma": "交番",
+              "jlpt": "N3",
+              "blankable": true
+            },
+            {
+              "surface": "に",
+              "reading": "に",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "届けておきました",
+              "reading": "とどけておきました",
+              "pos": "verb",
+              "gloss": "delivered (for you) (polite)",
+              "lemma": "届ける",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "」",
+              "reading": "」",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        },
+        {
+          "id": "n3-01-05",
+          "level": "N3",
+          "text": "佐藤さんはお礼を言うために、その人の家を訪ねた。",
+          "en": "To say thank you, Sato visited the man's house.",
+          "tokens": [
+            {
+              "surface": "佐藤",
+              "reading": "さとう",
+              "pos": "noun",
+              "gloss": "(name)",
+              "lemma": "佐藤",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "さん",
+              "reading": "さん",
+              "pos": "other",
+              "gloss": "Mr./Ms. (honorific)",
+              "lemma": "さん",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "は",
+              "reading": "は",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "お礼",
+              "reading": "おれい",
+              "pos": "noun",
+              "gloss": "thanks",
+              "lemma": "お礼",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "を",
+              "reading": "を",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "言う",
+              "reading": "いう",
+              "pos": "verb",
+              "gloss": "say",
+              "lemma": "言う",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "ために",
+              "reading": "ために",
+              "pos": "expression",
+              "gloss": "in order to",
+              "lemma": "ため",
+              "jlpt": "N4",
+              "blankable": false
+            },
+            {
+              "surface": "、",
+              "reading": "、",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "その",
+              "reading": "その",
+              "pos": "pronoun",
+              "gloss": "that",
+              "lemma": "その",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "人",
+              "reading": "ひと",
+              "pos": "noun",
+              "gloss": "person",
+              "lemma": "人",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "の",
+              "reading": "の",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "家",
+              "reading": "いえ",
+              "pos": "noun",
+              "gloss": "house",
+              "lemma": "家",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "を",
+              "reading": "を",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "訪ねた",
+              "reading": "たずねた",
+              "pos": "verb",
+              "gloss": "visited",
+              "lemma": "訪ねる",
+              "jlpt": "N3",
+              "blankable": true
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        },
+        {
+          "id": "n3-01-06",
+          "level": "N3",
+          "text": "それ以来、二人は毎週喫茶店で会うようになった。",
+          "en": "Since then, the two of them have met at a coffee shop every week.",
+          "tokens": [
+            {
+              "surface": "それ",
+              "reading": "それ",
+              "pos": "pronoun",
+              "gloss": "that",
+              "lemma": "それ",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "以来",
+              "reading": "いらい",
+              "pos": "noun",
+              "gloss": "since",
+              "lemma": "以来",
+              "jlpt": "N3",
+              "blankable": true
+            },
+            {
+              "surface": "、",
+              "reading": "、",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "二人",
+              "reading": "ふたり",
+              "pos": "noun",
+              "gloss": "two people",
+              "lemma": "二人",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "は",
+              "reading": "は",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "毎週",
+              "reading": "まいしゅう",
+              "pos": "noun",
+              "gloss": "every week",
+              "lemma": "毎週",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "喫茶店",
+              "reading": "きっさてん",
+              "pos": "noun",
+              "gloss": "coffee shop",
+              "lemma": "喫茶店",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "で",
+              "reading": "で",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "会うようになった",
+              "reading": "あうようになった",
+              "pos": "verb",
+              "gloss": "came to meet",
+              "lemma": "会う",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        },
+        {
+          "id": "n3-01-07",
+          "level": "N4",
+          "text": "なくした財布が、大切な友達を連れてきてくれたのだ。",
+          "en": "The lost wallet brought her a dear friend.",
+          "tokens": [
+            {
+              "surface": "なくした",
+              "reading": "なくした",
+              "pos": "verb",
+              "gloss": "lost",
+              "lemma": "なくす",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "財布",
+              "reading": "さいふ",
+              "pos": "noun",
+              "gloss": "wallet",
+              "lemma": "財布",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "が",
+              "reading": "が",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "、",
+              "reading": "、",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "大切な",
+              "reading": "たいせつな",
+              "pos": "adjective",
+              "gloss": "precious, dear",
+              "lemma": "大切",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "友達",
+              "reading": "ともだち",
+              "pos": "noun",
+              "gloss": "friend",
+              "lemma": "友達",
+              "jlpt": "N5",
+              "blankable": true
+            },
+            {
+              "surface": "を",
+              "reading": "を",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "連れてきてくれた",
+              "reading": "つれてきてくれた",
+              "pos": "verb",
+              "gloss": "brought (for me)",
+              "lemma": "連れてくる",
+              "jlpt": "N4",
+              "blankable": true
+            },
+            {
+              "surface": "の",
+              "reading": "の",
+              "pos": "particle",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "だ",
+              "reading": "だ",
+              "pos": "auxiliary",
+              "gloss": null,
+              "lemma": "だ",
+              "jlpt": null,
+              "blankable": false
+            },
+            {
+              "surface": "。",
+              "reading": "。",
+              "pos": "punct",
+              "gloss": null,
+              "lemma": null,
+              "jlpt": null,
+              "blankable": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

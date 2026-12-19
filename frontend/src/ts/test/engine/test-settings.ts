@@ -110,6 +110,15 @@ export function takeTestSettings(customText: CustomTextSettings): void {
 }
 
 /**
+ * Japanese vocab story mode: the test is the story, whatever the mode, so it
+ * runs as a words test of the story's words and ends with the story.
+ */
+export function setTestStoryWords(words: number): void {
+  setTestSettings("mode", "words");
+  setTestSettings("words", words);
+}
+
+/**
  * The japanese vocab language counts sentences in words mode: the generation
  * sets the word count the sentences came to.
  */

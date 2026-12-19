@@ -3,6 +3,7 @@ import { For, JSXElement, Show } from "solid-js";
 import { getConfig } from "../../../config/store";
 import {
   BLANK_INTERVALS,
+  STORY_LEVELS,
   getJpVocabSettings,
   updateJpVocabSettings,
 } from "../../../jpvocab/settings";
@@ -46,6 +47,28 @@ export function JpVocabConfig(): JSXElement {
         class="jpVocabConfig mx-auto mt-2 flex w-max flex-wrap items-center justify-center gap-2 rounded bg-sub-alt px-3 py-1 text-xs text-sub"
         data-ui-element="jpVocabConfig"
       >
+        <ConfigButton
+          active={!getJpVocabSettings().story}
+          onClick={() => set({ story: false })}
+          text="sentences"
+        />
+        <ConfigButton
+          active={getJpVocabSettings().story}
+          onClick={() => set({ story: true })}
+          text="story"
+        />
+        <Show when={getJpVocabSettings().story}>
+          <For each={STORY_LEVELS}>
+            {(level) => (
+              <ConfigButton
+                active={getJpVocabSettings().storyLevel === level}
+                onClick={() => set({ storyLevel: level })}
+                text={level.toLowerCase()}
+              />
+            )}
+          </For>
+        </Show>
+        <span class="mx-1">|</span>
         <span>blanks every</span>
         <For each={BLANK_INTERVALS}>
           {(interval) => (
@@ -96,7 +119,11 @@ export function JpVocabConfig(): JSXElement {
           text="sparks"
         />
         <span class="ml-2 opacity-60">
-          {getConfig.mode === "words" ? "words = sentences" : ""}
+          {getJpVocabSettings().story
+            ? "the test is the whole story"
+            : getConfig.mode === "words"
+              ? "words = sentences"
+              : ""}
         </span>
       </div>
     </Show>

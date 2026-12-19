@@ -30,7 +30,7 @@ export interface Token {
 
 export interface Sentence {
   id: string;
-  level: "N5" | "N4";
+  level: "N5" | "N4" | "N3";
   text: string;
   en: string;
   tokens: Token[];
@@ -39,4 +39,18 @@ export interface Sentence {
 export interface Corpus {
   version: 1;
   sentences: Sentence[];
+}
+
+/** Story mode data (see jpvocab/STORIES.md). */
+export interface Story {
+  id: string;
+  level: JlptLevel;
+  title: string;
+  titleEn: string;
+  sentences: Sentence[];
+}
+
+export interface StoryCollection {
+  version: 1;
+  stories: Story[];
 }

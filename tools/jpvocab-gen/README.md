@@ -55,3 +55,39 @@ Run of 2026-12-18 (`--target=1200 --batch=22 --concurrency=8`), about 15 minutes
 - Bearer auth with the short-term API key worked; no SigV4 fallback.
 - Most kuromoji drops are false positives where the model was right (七時 しちじ, 九時 くじ, 十分 じゅっぷん,
   弾きました ひきました, 外 そと). Adding them to `ALT` in gen.mjs would recover those sentences.
+
+## Stories
+
+`gen-stories.mjs` writes `../../frontend/static/jpvocab/stories.json` for story mode, following
+`../../frontend/src/ts/jpvocab/STORIES.md`: 5 stories each for N5, N4, N3 (ids `n5-01` … `n3-05`), 20-30
+sentences each, one Converse call per story (tool `submit_story`). Shared auth/kuromoji code is in `shared.mjs`
+(`gen.mjs` is unchanged and standalone).
+
+```
+cd /Users/tylmc/.kiro/crew/workspace/typinggame/tools/jpvocab-gen
+npm install
+AWS_PAGER="" aws --profile personalstacks --region us-east-1 sts get-caller-identity   # creds must be valid
+node gen-stories.mjs --levels=N5,N4,N3 --perLevel=5 --concurrency=5
+node gen-stories.mjs --validate=../../frontend/static/jpvocab/stories.json
+```
+
+Options (all `--key=value`): `profile` (`personalstacks`), `region` (`us-east-1`), `model`
+(`global.anthropic.claude-opus-5-5`), `auth` (`bearer` | `sigv4`), `levels` (`N5,N4,N3`), `perLevel` (5),
+`concurrency` (5), `attempts` (3 per story), `minSentences`/`maxSentences` (20/30), `out` (the static file),
+`only` (e.g. `--only=n4-03,n3-01`: regenerate those and merge into the existing `out` file), `validate=<file>`
+(check a file, no Bedrock; exit 1 on failure).
+
+Validation per sentence: same as the corpus but 6-50 chars, `jlpt` may be N3, at most one word above the story
+level, `blankable` only for content words with a gloss and `jlpt` at or below the story level, `「」` are punct
+tokens, `level` = hardest word. A story with any hard error (or a sentence count outside 20-30) is regenerated
+whole, with the errors fed back into the prompt, up to `attempts` times. Kuromoji reading disagreements do not
+fail a story: the sentence is kept and the disagreement logged as a warning. In `--validate` mode any field the
+generator would repair counts as an error, and a short story is only a warning (so samples pass).
+
+Outputs: `stories.json` (atomic write; `stories.json.inprogress` checkpoint while running). Logs in `logs/`:
+`stories-run-*.log`, `stories-rejected.jsonl` (each rejected attempt with errors and raw output),
+`stories-summary.json` (usage, per-story attempts and warnings, failed ids). If stories fail, the run still writes
+the ones that passed, exits 1 and prints the `--only=` rerun command.
+
+Expected usage: ~25 sentences × ~760 output tokens ≈ 19k output tokens per story, ≈ 290k for 15 stories, up to
+~400k with retries (≈ $7-10 at $25 / M output tokens; input is small).

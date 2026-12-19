@@ -7,6 +7,8 @@ import {
   type BlankKind,
   type Corpus,
   type Sentence,
+  type Story,
+  type StoryCollection,
   type Token,
   type TokenDisplay,
 } from "./engine";
@@ -35,6 +37,7 @@ export type JpWord = {
 };
 
 let corpus: Corpus | undefined;
+let stories: StoryCollection | undefined;
 
 export async function loadJpVocabCorpus(): Promise<Corpus> {
   corpus ??= await cachedFetchJson<Corpus>("/jpvocab/corpus.json");
@@ -65,7 +68,39 @@ export function getAllJpWords(): readonly JpWord[] {
   return words;
 }
 
+export async function loadJpVocabStories(): Promise<StoryCollection> {
+  stories ??= await cachedFetchJson<StoryCollection>("/jpvocab/stories.json");
+  return stories;
+}
+
+// story mode: the test's story and its next sentence
+const [getCurrentStory, setCurrentStory] = createSignal<Story | undefined>();
+export { getCurrentStory };
+let storyCursor = 0;
+let previousStoryId: string | undefined;
+
+/**
+ * A random story of the level, not the previous one when the level has
+ * another. Undefined when the level has none.
+ */
+export function pickStory(
+  all: readonly Story[],
+  level: Story["level"],
+  previousId: string | undefined,
+  random: () => number = Math.random,
+): Story | undefined {
+  const ofLevel = all.filter((s) => s.level === level);
+  const pool =
+    ofLevel.length > 1 ? ofLevel.filter((s) => s.id !== previousId) : ofLevel;
+  return pool[Math.floor(random() * pool.length)];
+}
+
 function pickSentence(): Sentence {
+  // story mode: in order, no familiarity weighting
+  const story = getCurrentStory();
+  if (story !== undefined && storyCursor < story.sentences.length) {
+    return story.sentences[storyCursor++] as Sentence;
+  }
   return drawSentence(
     (corpus as Corpus).sentences,
     usedSentenceIds,
@@ -199,10 +234,20 @@ export function getPlannedSentences(): number | undefined {
 export async function resetJpVocabWords(options: {
   sentences: number | undefined;
   repeated: boolean;
-}): Promise<number | undefined> {
+}): Promise<{ total: number | undefined; story: boolean }> {
   await loadJpVocabCorpus();
+  const settings = getJpVocabSettings();
+  const all = settings.story ? (await loadJpVocabStories()).stories : [];
   resetJpVocabTypingState();
-  if (options.repeated && words.length > 0) return plannedTotal;
+  if (options.repeated && words.length > 0) {
+    return { total: plannedTotal, story: getCurrentStory() !== undefined };
+  }
+  const story = settings.story
+    ? pickStory(all, settings.storyLevel, previousStoryId)
+    : undefined;
+  setCurrentStory(story);
+  storyCursor = 0;
+  if (story !== undefined) previousStoryId = story.id;
   words = [];
   queue = [];
   sentenceCount = 0;
@@ -211,13 +256,16 @@ export async function resetJpVocabWords(options: {
   plannedSentences = undefined;
   resetBlankCountdown(getJpVocabSettings().blankInterval);
   setWordsVersion((v) => v + 1);
-  const { sentences } = options;
-  if (sentences === undefined || sentences <= 0) return undefined;
+  // story mode plans the whole story, whatever the test mode
+  const sentences = story?.sentences.length ?? options.sentences;
+  if (sentences === undefined || sentences <= 0) {
+    return { total: undefined, story: false };
+  }
   let total = 0;
   for (let i = 0; i < sentences; i++) total += planSentence();
   plannedTotal = total;
   plannedSentences = sentences;
-  return total;
+  return { total, story: story !== undefined };
 }
 
 /** The test word at `index`, planning the next sentence when needed. */

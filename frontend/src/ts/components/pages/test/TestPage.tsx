@@ -71,6 +71,7 @@ import { focusWordsEvent } from "./focus-words";
 import { FunboxTimer } from "./FunboxTimer";
 import { JpGlossPopup } from "./JpGlossPopup";
 import { JpVocabConfig } from "./JpVocabConfig";
+import { JpVocabStoryTitle } from "./JpVocabStoryTitle";
 import { JpVocabTranslation } from "./JpVocabTranslation";
 import { LiveStatsMini } from "./live-stats/LiveStatsMini";
 import { LiveStatsTextBottom } from "./live-stats/LiveStatsTextBottom";
@@ -427,6 +428,7 @@ export function TestPage(): JSXElement {
           <TestModesNotice />
         </div>
 
+        <JpVocabStoryTitle />
         <div>
           <LiveStatsTextTop />
         </div>

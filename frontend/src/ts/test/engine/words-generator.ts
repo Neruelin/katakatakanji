@@ -1,4 +1,8 @@
-import { getTestSettings, setTestWordsCount } from "./test-settings";
+import {
+  getTestSettings,
+  setTestStoryWords,
+  setTestWordsCount,
+} from "./test-settings";
 import { getConfig } from "../../config/store";
 import {
   setConfig,
@@ -701,12 +705,13 @@ export async function generateWords(
     // words mode counts sentences: the test is as many words as their tokens
     const isWordsMode =
       getTestSettings().mode === "words" && getTestSettings().words > 0;
-    const total = await resetJpVocabWords({
+    const { total, story } = await resetJpVocabWords({
       sentences: isWordsMode ? getTestSettings().words : undefined,
       repeated: isRepeated(),
     });
     assertCurrent(isCurrent);
-    if (isWordsMode && total !== undefined) setTestWordsCount(total);
+    if (story && total !== undefined) setTestStoryWords(total);
+    else if (isWordsMode && total !== undefined) setTestWordsCount(total);
   }
   const rawWordList: string[] = [];
   const ret: GenerateWordsReturn = {
