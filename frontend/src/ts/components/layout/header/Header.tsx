@@ -1,8 +1,9 @@
-import { JSXElement } from "solid-js";
+import { JSXElement, Show } from "solid-js";
 
 import { getIsScreenshotting } from "../../../states/core";
 import { isFocusMode } from "../../../states/test";
 import { cn } from "../../../utils/cn";
+import { isStaticOnly } from "../../../utils/env";
 import { isLoadingShown } from "../../core/PageSwitcher";
 import { Logo } from "./Logo";
 import { Nav } from "./Nav";
@@ -18,7 +19,10 @@ export function Header(): JSXElement {
       inert={isLoadingShown()}
     >
       <Logo />
-      <Nav />
+      {/* the static KatakataKanji build: no nav (leaderboards, settings, about, account) */}
+      <Show when={!isStaticOnly()}>
+        <Nav />
+      </Show>
     </header>
   );
 }

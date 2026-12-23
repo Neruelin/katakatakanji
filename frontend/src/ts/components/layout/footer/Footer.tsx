@@ -4,6 +4,7 @@ import { getIsScreenshotting } from "../../../states/core";
 import { showModal } from "../../../states/modals";
 import { isFocusMode } from "../../../states/test";
 import { cn } from "../../../utils/cn";
+import { isStaticOnly } from "../../../utils/env";
 import { Button } from "../../common/Button";
 import { isLoadingShown } from "../../core/PageSwitcher";
 import { Keytips } from "./Keytips";
@@ -26,7 +27,13 @@ export function Footer(): JSXElement {
           "opacity-0": isFocusMode(),
         })}
       >
-        <div class="grid grid-cols-1 justify-items-start xs:grid-cols-2 sm:grid-cols-4 lg:flex">
+        {/* the static KatakataKanji build: no monkeytype links */}
+        <div
+          class={cn(
+            "grid grid-cols-1 justify-items-start xs:grid-cols-2 sm:grid-cols-4 lg:flex",
+            { hidden: isStaticOnly() },
+          )}
+        >
           <Button
             variant="text"
             text="contact"
