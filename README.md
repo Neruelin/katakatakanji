@@ -1,74 +1,86 @@
-[![](https://github.com/monkeytypegame/monkeytype/blob/master/frontend/static/images/githubbanner2.png?raw=true)](https://monkeytype.com/)
-<br />
+# KatakataKanji
 
-[![AnimeJs](https://img.shields.io/badge/Anime.js-ff4b4b?style=for-the-badge&logo=animedotjs&logoColor=white)](https://animejs.com/)&nbsp;
-[![ChartJs](https://img.shields.io/badge/Chart.js-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white)](https://www.chartjs.org/)&nbsp;
-[![Eslint](https://img.shields.io/badge/eslint-4B32C3?style=for-the-badge&logo=eslint&logoColor=white)](https://eslint.org/)&nbsp;
-[![Express](https://img.shields.io/badge/-Express-373737?style=for-the-badge&logo=Express&logoColor=white)](https://expressjs.com/)&nbsp;
-[![Firebase](https://img.shields.io/badge/firebase-DD2C00?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com/)&nbsp;
-[![Fontawesome](https://img.shields.io/badge/fontawesome-538DD7?style=for-the-badge&logo=fontawesome&logoColor=white)](https://fontawesome.com/)&nbsp;
-[![HTML5](https://img.shields.io/badge/html5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)&nbsp;
-[![MongoDB](https://img.shields.io/badge/-MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)&nbsp;
-[![OXLint](https://img.shields.io/badge/oxlint-2b3c5a?style=for-the-badge&logo=oxc&logoColor=white)](https://oxc.rs/docs/guide/usage/linter.html)&nbsp;
-[![PNPM](https://img.shields.io/badge/pnpm-F69220?style=for-the-badge&logo=pnpm&logoColor=white)](https://pnpm.io/)&nbsp;
-[![Redis](https://img.shields.io/badge/Redis-FF4438?style=for-the-badge&logo=redis&logoColor=white)](https://redis.io/)&nbsp;
-[![SASS](https://img.shields.io/badge/SASS-CC6699?style=for-the-badge&logo=SASS&logoColor=white)](https://sass-lang.com/)&nbsp;
-[![Solid](https://img.shields.io/badge/solid-2C4F7C?style=for-the-badge&logo=solid&logoColor=white)](https://www.solidjs.com/)&nbsp;
-[![Tailwind](https://img.shields.io/badge/tailwind-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)&nbsp;
-[![Tanstack](https://img.shields.io/badge/Tanstack-EDE8D1?style=for-the-badge&logo=tanstack&logoColor=3A3A38)](https://tanstack.com/)&nbsp;
-[![TsRest](https://img.shields.io/badge/-TSREST-9333ea?style=for-the-badge&logoColor=white&logo=data:image/svg%2bxml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhLS0gQ3JlYXRlZCB3aXRoIElua3NjYXBlIChodHRwOi8vd3d3Lmlua3NjYXBlLm9yZy8pIC0tPgoKPHN2ZwogICB3aWR0aD0iMjAuMzA2Nzc4bW0iCiAgIGhlaWdodD0iMTIuMDgzMjMzbW0iCiAgIHZpZXdCb3g9IjAgMCAyMC4zMDY3NzggMTIuMDgzMjMzIgogICB2ZXJzaW9uPSIxLjEiCiAgIGlkPSJzdmcxIgogICB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIKICAgeG1sbnM6c29kaXBvZGk9Imh0dHA6Ly9zb2RpcG9kaS5zb3VyY2Vmb3JnZS5uZXQvRFREL3NvZGlwb2RpLTAuZHRkIgogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHhtbG5zOnN2Zz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxzb2RpcG9kaTpuYW1lZHZpZXcKICAgICBpZD0ibmFtZWR2aWV3MSIKICAgICBwYWdlY29sb3I9IiM1MDUwNTAiCiAgICAgYm9yZGVyY29sb3I9IiNmZmZmZmYiCiAgICAgYm9yZGVyb3BhY2l0eT0iMSIKICAgICBpbmtzY2FwZTpzaG93cGFnZXNoYWRvdz0iMCIKICAgICBpbmtzY2FwZTpwYWdlb3BhY2l0eT0iMCIKICAgICBpbmtzY2FwZTpwYWdlY2hlY2tlcmJvYXJkPSIxIgogICAgIGlua3NjYXBlOmRlc2tjb2xvcj0iI2QxZDFkMSIKICAgICBpbmtzY2FwZTpkb2N1bWVudC11bml0cz0ibW0iIC8+CiAgPGRlZnMKICAgICBpZD0iZGVmczEiIC8+CiAgPGcKICAgICBpbmtzY2FwZTpsYWJlbD0iTGF5ZXIgMSIKICAgICBpbmtzY2FwZTpncm91cG1vZGU9ImxheWVyIgogICAgIGlkPSJsYXllcjEiCiAgICAgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTMuODE5ODA1NCwtMi4yMTQ3MTkzKSI+CiAgICA8cGF0aAogICAgICAgZD0ibSAxNS40NTgwMzUsOC45NzMzOTUzIDguNjMzMjUsMC4wNDQ4NyAwLjAwOSwtMS42NjgxOTggLTguNjMzMjIsLTAuMDQ0ODUgeiBtIDAuMDI2MywtNS4wNTYxMDggOC42MzMyNSwwLjA0NDg1IDAuMDA5LC0xLjcwMjU2OCAtOC42MzMyNSwtMC4wNDQ4NSB6IG0gLTAuMDQ0OCw4LjYzMzI0NzcgOC42MzMyMywwLjA0NDg1IC0wLjAwOSwxLjcwMjU2NyAtOC42MzMyNSwtMC4wNDQ4NSB6IgogICAgICAgZmlsbD0iI2ZmZmZmZiIKICAgICAgIGlkPSJwYXRoMSIKICAgICAgIHN0eWxlPSJzdHJva2Utd2lkdGg6MC4yNjQ1ODMiIC8+CiAgICA8cGF0aAogICAgICAgZD0ibSAxMS4xMTE3MjUsMTAuMjg2NjI4IGMgMS42NTEsLTAuNjE5MTI0NyAyLjU5Njg4LC0xLjk2MDU2MjcgMi41OTY4OCwtMy44MDA3Mzk3IDAsLTIuNjQ4NDc5IC0xLjkyNjE2LC00LjI0Nzg4NSAtNS4wNzMzNzk2LC00LjI0Nzg4NSBoIC00LjgxNTQyIHYgMS43MDI1OTQgaCA0Ljc0NjYzIGMgMi4wODA5Mzk2LDAgMy4xNjQ0MDk2LDAuOTI4Njg3IDMuMTY0NDA5NiwyLjU0NTI5MSAwLDEuNTk5NDA2IC0xLjA4MzQ3LDIuNTQ1MjkyIC0zLjE2NDQwOTYsMi41NDUyOTIgaCAtNC43NDY2MyB2IDUuMjQ1MzYzNyBoIDEuOTYwNTYgdiAtMy41NzcxNjYgaCAyLjg1NDg2IGMgMC4yMDYzNywwIDAuNDI5OTUsMCAwLjYxOTEyLC0wLjAxNzIgbCAyLjUyODA5OTYsMy41OTQzNjQgaCAyLjEzMjU0IHoiCiAgICAgICBmaWxsPSIjZmZmZmZmIgogICAgICAgaWQ9InBhdGgyIgogICAgICAgc3R5bGU9InN0cm9rZS13aWR0aDowLjI2NDU4MyIgLz4KICA8L2c+Cjwvc3ZnPgo=)](https://ts-rest.com/)
-[![Turborepo](https://img.shields.io/badge/-Turborepo-FF1E56?style=for-the-badge&logo=turborepo&logoColor=white)](https://turborepo.org/)&nbsp;
-[![TypeScript](https://img.shields.io/badge/typescript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)&nbsp;
-[![Vite](https://img.shields.io/badge/Vite-9135FF?style=for-the-badge&logo=Vite&logoColor=white)](https://vitejs.dev/)&nbsp;
-[![Vitest](https://img.shields.io/badge/vitest-00FF74?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)&nbsp;
-[![Zod](https://img.shields.io/badge/-Zod-408AFF?style=for-the-badge&logo=zod&logoColor=white)](https://zod.dev/)
+**KatakataKanji** is a typing game for Japanese learners to practice reading and writing recall of kanji and vocabulary. The name comes from カタカタ (*katakata*), the Japanese sound word for the clatter of typing.
 
-# About
+You type natural Japanese sentences in romaji, and they turn into kana as you go. Some words are shown as blanks: either the English meaning, or the kanji without its reading. To fill a blank, you recall the word and type its reading. An adaptive system remembers which words you get wrong or are slow to recall, and brings those words back more often, always as blanks, until you know them.
 
-Monkeytype is a minimalistic and customizable [typing test](https://www.monkeytype.com). It features many test modes, an account system to save your typing speed history, and user-configurable features such as themes, sounds, a smooth caret, and more. Monkeytype attempts to emulate a natural typing experience during a typing test by unobtrusively presenting the text prompts and displaying typed characters in place, providing straightforward, real-time feedback on typos, speed, and accuracy.
+KatakataKanji is built on [Monkeytype](https://github.com/monkeytypegame/monkeytype), the open-source typing test, and keeps its typing engine, themes and test modes.
 
 # Features
 
-- Minimalistic design, with optional advertisements and focus mode while typing
-- Type what you see, see what you type
-- Live errors, wpm, and accuracy displays
-- A variety of test lengths and languages
-- Punctuation and numbers modes
-- Quotes
-- Themes
-- Smooth caret
-- Account system
-- Challenges and just-for-fun test modifiers
-- And much more
+- **Natural sentences:** 1,200 standalone JLPT N5/N4 sentences, generated with Claude on Amazon Bedrock and checked with a Japanese text analyzer (kuromoji).
+- **Story mode:** 30 short stories at N5, N4 and N3, typed in order:
+  - **Polite:** 15 stories in です/ます (*desu/masu*) style narration.
+  - **Casual:** 15 stories that are mostly dialogue in plain spoken Japanese.
+- **Romaji input:** type with the IME off. Every common spelling is accepted: shi/si, tsu/tu, nn or n', doubled consonants for っ (*small tsu*).
+- **Furigana:** the kana reading is shown above each kanji. Click a word to see its English meaning and dictionary form.
+- **Recall blanks:** set how often blanks appear (every word, every 2nd word, or about every 3, 5 or 8 words), and choose English-meaning blanks, kanji blanks, or both.
+- **Adaptive review:** each word has an unfamiliarity score.
+  - **Word colors:** words are tinted green (familiar) to red (unfamiliar).
+  - **Sparks:** a short burst shows each score change. It's red for a mistake and green for a clean recall.
+- **Translation line:** the English translation of the current sentence shows below it. It can be turned off.
 
-# Discord bot
+# How the adaptive system works
 
-On the [Monkeytype Discord server](https://www.discord.gg/monkeytype), we added a Discord bot to auto-assign optional roles based on typing performance and challenge completion. You can find its code over at https://github.com/monkeytypegame/monkeytype-bot.
+- **Scores:** each word, keyed by its dictionary form, has a score from 10 (familiar) to 100 (unfamiliar). Every word starts at 50.
+- **What changes a score:** only blanks are scored, because a word shown with its reading doesn't test recall.
 
-# Bug report or Feature request
+  | Event | Score change |
+  |---|---|
+  | Enough wrong keys that the romaji hint appears | +15 |
+  | A pause of more than 2.5 s before starting the word (pauses over 30 s are ignored) | +5 |
+  | Typed with no wrong keys | −8 |
 
-If you encounter a bug or have a feature request, [send us an email](mailto:contact@monkeytype.com), [create an issue](https://github.com/monkeytypegame/monkeytype/issues), [create a discussion thread](https://github.com/monkeytypegame/monkeytype/discussions), or [join the Discord server](https://www.discord.gg/monkeytype).
+- **Picking sentences:** in sentence mode, each sentence's chance of being picked is weighted by (highest word score in it / 100)². A sentence isn't repeated within a test.
+- **Forced blanks:** in each sentence, the least familiar word becomes a blank once its score passes 50.
+- **Storage:** scores are saved in the browser's local storage, every 10 seconds and at the end of each test.
 
-# Want to Contribute?
+The full rules are in `frontend/src/ts/jpvocab/learning/SPEC.md`.
 
-Refer to [CONTRIBUTING.md](./docs/CONTRIBUTING.md).
+# Running it
 
-# Code of Conduct
+The app needs Node and pnpm.
 
-Before contributing to this repository, please read the [code of conduct](./docs/CODE_OF_CONDUCT.md).
+```
+pnpm install
+cd frontend
+npx vite dev --host 127.0.0.1 --port 8765 --strictPort
+```
 
-# Security
+Then open http://127.0.0.1:8765 and choose **japanese vocab** as the language.
 
-To report a security vulnerability, please refer to [SECURITY.md](./docs/SECURITY.md).
+## Static deploy (frontend only)
 
-# Credits
+A static build has no backend and no accounts. It only offers Japanese vocab, and only the time and words modes:
 
-[Montydrei](https://www.reddit.com/user/montydrei) for the name suggestion.
+```
+cd frontend
+STATIC_ONLY=true RECAPTCHA_SITE_KEY=6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI node_modules/.bin/vite build
+```
 
-Everyone who provided valuable feedback on the [original Reddit post](https://www.reddit.com/r/MechanicalKeyboards/comments/gc6wx3/experimenting_with_a_completely_new_type_of/) for the prototype of this website.
+- **Hosting:** upload `frontend/dist` to any static host.
+- **HTTPS:** serve it over HTTPS on any address other than localhost.
+- **Accounts and leaderboards:** these need the Monkeytype backend. See `docs/SELF_HOSTING.md`.
 
-All of the [contributors](https://github.com/monkeytypegame/monkeytype/graphs/contributors) have helped implement various features, add themes, fix bugs, and more.
+# Generating content
 
-# Support
+The sentence corpus and the stories are generated by the scripts in `tools/jpvocab-gen/`. `tools/jpvocab-gen/README.md` has the setup, the options and the cost of past runs.
 
-If you wish to support further development and feel extra awesome, you can [donate](https://ko-fi.com/monkeytype), [become a Patron](https://www.patreon.com/monkeytype), or [buy a t-shirt](https://www.monkeytype.store/).
+- **Sentences:** `node gen.mjs` writes `frontend/static/jpvocab/corpus.json`.
+- **Polite stories:** `node gen-stories.mjs` writes `frontend/static/jpvocab/stories.json`.
+- **Casual stories:** `node gen-stories.mjs --style=casual` writes `frontend/static/jpvocab/stories-casual.json`.
+
+The file formats are in `frontend/src/ts/jpvocab/STORIES.md` and `frontend/src/ts/jpvocab/engine/types.ts`.
+
+# Project layout
+
+| Path | What it holds |
+|---|---|
+| `frontend/src/ts/jpvocab/` | The game mode: the romaji input engine, blank selection, the story and sentence logic, and click-for-meaning |
+| `frontend/src/ts/jpvocab/learning/` | The adaptive system: score store, event collection and weighted sampling |
+| `frontend/static/jpvocab/` | Sentence corpus and story files |
+| `tools/jpvocab-gen/` | The Bedrock content generators |
+
+# Credits and license
+
+KatakataKanji is a fork of [Monkeytype](https://github.com/monkeytypegame/monkeytype) by Miodec and its contributors. Like the original, it is licensed under the GNU General Public License v3.0. See `LICENSE`.
