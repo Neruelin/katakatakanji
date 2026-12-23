@@ -15,7 +15,7 @@ import { showNoticeNotification } from "../states/notifications";
 import { setRandomTheme } from "../theme/state";
 import { FaObject } from "../types/font-awesome";
 import { Validation } from "../types/validation";
-import { isDevEnvironment } from "../utils/env";
+import { isDevEnvironment, isStaticOnly } from "../utils/env";
 import { reloadAfter } from "../utils/misc";
 import { capitalizeFirstLetter } from "../utils/strings";
 import { DeepReadonly } from "../utils/types";
@@ -330,6 +330,9 @@ const configMetadataEntries = {
       },
     },
     group: "test",
+    // the static jpvocab build: quote, zen and custom don't apply
+    overrideValue: ({ value }) =>
+      isStaticOnly() && value !== "time" && value !== "words" ? "time" : value,
     overrideConfig: ({ value }) => {
       if (value === "custom" || value === "quote" || value === "zen") {
         return {
@@ -400,6 +403,8 @@ const configMetadataEntries = {
     changeRequiresRestart: true,
     group: "test",
     description: "Change in which language you want to type.",
+    // the static jpvocab build types japanese vocab only
+    overrideValue: ({ value }) => (isStaticOnly() ? "japanese_vocab" : value),
     commandline: {
       subgroup: {
         options: "fromSchema",

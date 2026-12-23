@@ -13,6 +13,7 @@ import { isTestRestarting, isTestFinished } from "../../../test/engine/state";
 import { restartTest } from "../../../test/test-logic";
 import { FaObject } from "../../../types/font-awesome";
 import { cn } from "../../../utils/cn";
+import { isStaticOnly } from "../../../utils/env";
 import { Anime } from "../../common/anime";
 import { Button } from "../../common/Button";
 
@@ -119,7 +120,10 @@ function PuncAndNum(): JSXElement {
 }
 
 function Mode(): JSXElement {
-  const modeOptions = ["time", "words", "quote", "zen", "custom"] as const;
+  // the static jpvocab build: only the modes japanese vocab supports
+  const modeOptions = isStaticOnly()
+    ? (["time", "words"] as const)
+    : (["time", "words", "quote", "zen", "custom"] as const);
 
   return (
     <div class={cn("z-2", cardClass)}>

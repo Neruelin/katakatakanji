@@ -15,6 +15,7 @@ import {
 import { getActiveFunboxNames } from "../../../../test/engine/funbox/list";
 import { wordsHaveNewline, wordsHaveTab } from "../../../../test/engine/state";
 import { cn } from "../../../../utils/cn";
+import { isStaticOnly } from "../../../../utils/env";
 import { formatAccuracy, formatTypingSpeed } from "../../../../utils/format";
 import {
   getLanguageDisplayString,
@@ -151,7 +152,8 @@ function Language() {
   return (
     <>
       <Notice
-        when={getConfig.mode !== "zen" && !isUsingPolyglot()}
+        // the static jpvocab build has one language: nothing to pick
+        when={getConfig.mode !== "zen" && !isUsingPolyglot() && !isStaticOnly()}
         icon="fa-globe-americas"
         openCommandline="language"
         text={getLanguageDisplayString(

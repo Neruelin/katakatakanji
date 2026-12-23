@@ -1,4 +1,5 @@
 import { Config, CustomThemeColors } from "@monkeytype/schemas/configs";
+import { isStaticOnly } from "../utils/env";
 
 const obj: Config = {
   theme: "serika_dark",
@@ -109,5 +110,8 @@ const obj: Config = {
 };
 
 export function getDefaultConfig(): Config {
-  return structuredClone(obj);
+  const config = structuredClone(obj);
+  // the static jpvocab build starts (and stays) on japanese vocab
+  if (isStaticOnly()) config.language = "japanese_vocab";
+  return config;
 }
