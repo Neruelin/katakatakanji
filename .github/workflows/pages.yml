@@ -32,6 +32,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Blank firebase config
+        # gitignored; the static build has no accounts, so the empty example is enough
+        run: cp frontend/src/ts/constants/firebase-config-example.ts frontend/src/ts/constants/firebase-config.ts
+
       - name: Build static site
         working-directory: frontend
         env:
