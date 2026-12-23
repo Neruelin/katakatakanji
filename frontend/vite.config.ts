@@ -353,7 +353,8 @@ export default defineConfig(({ mode }): UserConfig => {
     resolve: {
       alias: [
         ...workspacePackagesAlias,
-        ...(isDevelopment
+        // static-only builds have no firebase: keep the blank config
+        ...(isDevelopment || env["STATIC_ONLY"] === "true"
           ? []
           : [
               {

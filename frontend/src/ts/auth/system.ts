@@ -8,7 +8,7 @@ import {
   setPendingSignUpUser,
   setProviderAuthMethods,
 } from "./state";
-import { isDevEnvironment } from "../utils/env";
+import { isDevEnvironment, isStaticOnly } from "../utils/env";
 
 import {
   AuthProvider,
@@ -32,6 +32,12 @@ let holdUserChanges = false;
  * failed to start (auth is then unavailable).
  */
 export async function initAuth(authProvider: AuthProvider): Promise<void> {
+  if (isStaticOnly()) {
+    // no auth in a static-only build: signed out, auth unavailable
+    setAuthAvailable(false);
+    setUserState(null);
+    return;
+  }
   provider = authProvider;
   setProviderAuthMethods(authProvider.methods);
   setAuthAvailable(true);

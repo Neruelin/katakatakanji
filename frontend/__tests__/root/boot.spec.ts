@@ -30,7 +30,10 @@ vi.mock("../../src/ts/states/connection", () => ({ initConnection: vi.fn() }));
 vi.mock("../../src/ts/ape/server-configuration", () => ({
   sync: vi.fn(async () => undefined),
 }));
-vi.mock("../../src/ts/utils/env", () => ({ isDevEnvironment: () => false }));
+vi.mock("../../src/ts/utils/env", () => ({
+  isDevEnvironment: () => false,
+  isStaticOnly: () => false,
+}));
 
 import * as ServerConfiguration from "../../src/ts/ape/server-configuration";
 import { boot } from "../../src/ts/boot";

@@ -8,7 +8,7 @@ import { firebaseAuthProvider } from "./auth/providers/firebase";
 import { initConnection } from "./states/connection";
 import { setAppReady, setVersion } from "./states/core";
 import { showModal } from "./states/modals";
-import { isDevEnvironment } from "./utils/env";
+import { isDevEnvironment, isStaticOnly } from "./utils/env";
 import { fetchLatestVersion } from "./utils/version";
 
 /** App startup work that doesn't touch the DOM: starts the config load and
@@ -17,13 +17,17 @@ import { fetchLatestVersion } from "./utils/version";
 export async function boot(): Promise<void> {
   // before awaiting: PSAs show on the first auth state change
   initConnection();
-  Psa.init();
+  // static-only: no backend PSAs, no upstream release check
+  const staticOnly = isStaticOnly();
+  if (!staticOnly) Psa.init();
 
   const configLoaded = loadFromLocalStorage();
-  void fetchLatestVersion().then((data) => {
-    if (data === null) return;
-    setVersion(data);
-  });
+  if (!staticOnly) {
+    void fetchLatestVersion().then((data) => {
+      if (data === null) return;
+      setVersion(data);
+    });
+  }
 
   const authStarted = startAuth(firebaseAuthProvider);
   const accepted = Cookies.getAcceptedCookies();
@@ -38,11 +42,12 @@ export async function boot(): Promise<void> {
     Cookies.activateWhatsAccepted();
   }
 
-  MerchBanner.showIfNotClosedBefore();
+  if (!staticOnly) MerchBanner.showIfNotClosedBefore();
 
   setAppReady(true);
 
-  void ServerConfiguration.sync();
+  // static-only: nothing waits on it without a signed-in user
+  if (!staticOnly) void ServerConfiguration.sync();
 
   registerServiceWorker();
 }

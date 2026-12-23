@@ -22,6 +22,8 @@ export function envConfig(options: {
     },
     load(id) {
       if (id === resolvedVirtualModuleId) {
+        // a frontend-only deploy (no backend, no firebase)
+        const staticOnly = options.env["STATIC_ONLY"] === "true";
         const devConfig: EnvConfig = {
           isDevelopment: true,
           backendUrl: fallback(
@@ -32,6 +34,7 @@ export function envConfig(options: {
           recaptchaSiteKey: "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI",
           quickLoginEmail: options.env["QUICK_LOGIN_EMAIL"],
           quickLoginPassword: options.env["QUICK_LOGIN_PASSWORD"],
+          staticOnly,
         };
 
         const prodConfig: EnvConfig = {
@@ -44,6 +47,7 @@ export function envConfig(options: {
           quickLoginEmail: undefined,
           quickLoginPassword: undefined,
           clientVersion: options.clientVersion,
+          staticOnly,
         };
 
         const envConfig = options.isDevelopment ? devConfig : prodConfig;
