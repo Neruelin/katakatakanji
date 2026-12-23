@@ -4,6 +4,7 @@ import { LocalStorageWithSchema } from "../utils/local-storage-with-schema";
 
 export const BLANK_INTERVALS = [0, 1, 2, 3, 5, 8] as const;
 export const STORY_LEVELS = ["N5", "N4", "N3"] as const;
+export const STORY_STYLES = ["polite", "casual"] as const;
 
 const JpVocabSettingsSchema = z.object({
   /** average number of content words between blanks, 0 = no blanks */
@@ -18,6 +19,7 @@ const JpVocabSettingsSchema = z.object({
   /** story mode: a random story of storyLevel, typed in order */
   story: z.boolean(),
   storyLevel: z.enum(STORY_LEVELS),
+  storyStyle: z.enum(STORY_STYLES),
 });
 export type JpVocabSettings = z.infer<typeof JpVocabSettingsSchema>;
 
@@ -29,6 +31,7 @@ const FALLBACK: JpVocabSettings = {
   sparks: true,
   story: false,
   storyLevel: "N5",
+  storyStyle: "polite",
 };
 
 const storage = new LocalStorageWithSchema<JpVocabSettings>({

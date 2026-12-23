@@ -39,3 +39,17 @@ Story mode types a whole story, sentence by sentence in order. The generator
 - Same validation as the corpus: `text === concat(surface)`, kana readings,
   no digits/latin, readings cross-checked with kuromoji.
 - A story's `title` is not typed; it is shown above the words.
+
+## Casual stories
+
+`frontend/static/jpvocab/stories-casual.json` (`gen-stories.mjs --style=casual`)
+has the same shape, plus `"style": "casual"` on each story. Ids are prefixed
+`c-` (`c-n5-01`, sentences `c-n5-01-01`) so they never clash with the polite
+ones. They are dialogue-heavy: mostly 「」 lines in plain, spoken Japanese.
+A story without `style` is polite. The game loads both files; story mode
+filters by the polite / casual setting.
+
+## Sentence mode
+
+Sentence mode draws from `corpus.json` plus every story sentence (both
+styles), weighted by familiarity as usual.

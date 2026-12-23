@@ -47,8 +47,12 @@ export interface Story {
   level: JlptLevel;
   title: string;
   titleEn: string;
+  /** speech style; absent means polite */
+  style?: StoryStyle;
   sentences: Sentence[];
 }
+
+export type StoryStyle = "polite" | "casual";
 
 export interface StoryCollection {
   version: 1;

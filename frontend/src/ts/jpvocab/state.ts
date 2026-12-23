@@ -8,6 +8,7 @@ import {
   type Corpus,
   type Sentence,
   type Story,
+  type StoryStyle,
   type StoryCollection,
   type Token,
   type TokenDisplay,
@@ -39,8 +40,19 @@ export type JpWord = {
 let corpus: Corpus | undefined;
 let stories: StoryCollection | undefined;
 
+/**
+ * The sentence-mode pool: the corpus plus every story sentence (polite and
+ * casual), so story vocabulary also comes up in sentence mode.
+ */
 export async function loadJpVocabCorpus(): Promise<Corpus> {
-  corpus ??= await cachedFetchJson<Corpus>("/jpvocab/corpus.json");
+  if (corpus === undefined) {
+    const base = await cachedFetchJson<Corpus>("/jpvocab/corpus.json");
+    const { stories: all } = await loadJpVocabStories();
+    corpus = {
+      ...base,
+      sentences: [...base.sentences, ...all.flatMap((s) => s.sentences)],
+    };
+  }
   if (corpus.sentences.length === 0) {
     throw new Error("Japanese vocab corpus is empty");
   }
@@ -68,8 +80,22 @@ export function getAllJpWords(): readonly JpWord[] {
   return words;
 }
 
+const STORY_FILES = ["/jpvocab/stories.json", "/jpvocab/stories-casual.json"];
+
+/** Polite and casual stories together; a missing file contributes none. */
 export async function loadJpVocabStories(): Promise<StoryCollection> {
-  stories ??= await cachedFetchJson<StoryCollection>("/jpvocab/stories.json");
+  if (stories === undefined) {
+    const files = await Promise.all(
+      STORY_FILES.map(async (url) => {
+        try {
+          return (await cachedFetchJson<StoryCollection>(url)).stories;
+        } catch {
+          return [];
+        }
+      }),
+    );
+    stories = { version: 1, stories: files.flat() };
+  }
   return stories;
 }
 
@@ -80,16 +106,18 @@ let storyCursor = 0;
 let previousStoryId: string | undefined;
 
 /**
- * A random story of the level, not the previous one when the level has
- * another. Undefined when the level has none.
+ * A random story of the level and style (absent style = polite), not the
+ * previous one when there is another. Undefined when there is none.
  */
 export function pickStory(
   all: readonly Story[],
-  level: Story["level"],
+  filter: { level: Story["level"]; style: StoryStyle },
   previousId: string | undefined,
   random: () => number = Math.random,
 ): Story | undefined {
-  const ofLevel = all.filter((s) => s.level === level);
+  const ofLevel = all.filter(
+    (s) => s.level === filter.level && (s.style ?? "polite") === filter.style,
+  );
   const pool =
     ofLevel.length > 1 ? ofLevel.filter((s) => s.id !== previousId) : ofLevel;
   return pool[Math.floor(random() * pool.length)];
@@ -243,7 +271,11 @@ export async function resetJpVocabWords(options: {
     return { total: plannedTotal, story: getCurrentStory() !== undefined };
   }
   const story = settings.story
-    ? pickStory(all, settings.storyLevel, previousStoryId)
+    ? pickStory(
+        all,
+        { level: settings.storyLevel, style: settings.storyStyle },
+        previousStoryId,
+      )
     : undefined;
   setCurrentStory(story);
   storyCursor = 0;

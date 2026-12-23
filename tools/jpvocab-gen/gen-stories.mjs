@@ -36,9 +36,17 @@ const MIN_SENT = Number(args.minSentences ?? 20);
 const MAX_SENT = Number(args.maxSentences ?? 30);
 const MIN_LEN = 6,
   MAX_LEN = 50;
+// polite: the original stories; casual: dialogue-heavy, plain-form speech
+const STORY_STYLE = args.style ?? "polite";
+if (!["polite", "casual"].includes(STORY_STYLE))
+  throw new Error(`bad style ${STORY_STYLE} (polite, casual)`);
+const ID_PREFIX = STORY_STYLE === "casual" ? "c-" : "";
 const OUT = path.resolve(
   HERE,
-  args.out ?? "../../frontend/static/jpvocab/stories.json",
+  args.out ??
+    (STORY_STYLE === "casual"
+      ? "../../frontend/static/jpvocab/stories-casual.json"
+      : "../../frontend/static/jpvocab/stories.json"),
 );
 // --only=n4-03,n3-01: regenerate just these stories and merge them into the existing --out file
 const ONLY = args.only ? new Set(args.only.split(",")) : null;
@@ -76,6 +84,29 @@ const PLANS = {
     "A high-school student has to choose between the soccer club and the art club, and talks it over with family and friends.",
   ],
 };
+const CASUAL_PLANS = {
+  N5: [
+    "Two university friends talk on the phone and decide what to eat for dinner; they argue a little and finally go to a ramen shop together.",
+    "A brother and sister look for the TV remote all over the house and blame each other.",
+    "Three classmates plan a birthday surprise for a friend and almost get caught.",
+    "Two friends go shopping for clothes; one keeps asking if things look good.",
+    "A boy and his best friend get lost on the way to a summer festival and ask a kid for directions.",
+  ],
+  N4: [
+    "Roommates argue about cleaning the apartment and make a chore schedule together.",
+    "Two coworkers chat in the break room about a mistake one of them made, and the other helps fix it before the boss notices.",
+    "A group of friends goes camping; it rains and the tent leaks, but they end up laughing about it.",
+    "Two old high-school friends meet by chance at the station and catch up on what has changed.",
+    "A teenager tries to convince their parents to let them go to a concert, and they negotiate.",
+  ],
+  N3: [
+    "Two friends discuss whether one of them should quit a job and move to another city.",
+    "A couple plans a trip and disagrees about everything, then finds a compromise.",
+    "Club members argue about how to spend the club budget before the school festival.",
+    "A younger and an older sibling talk late at night about a problem at school.",
+    "Friends at an izakaya talk about a strange rumor about their teacher and find out the truth.",
+  ],
+};
 const STYLE = {
   N5: "Use only JLPT N5 vocabulary and grammar (です/ます, 〜たい, 〜てください, 〜ましょう, past tense, basic particles). Sentences short: roughly 6-25 characters.",
   N4: "Use JLPT N5 and N4 vocabulary and grammar (〜ている, 〜たことがある, 〜てしまう, 〜ので, 〜と思う, 〜なければならない, 〜ことができる, plain form in dialogue). Sentences roughly 8-35 characters.",
@@ -83,7 +114,12 @@ const STYLE = {
 };
 
 function promptFor(level, idx, feedback) {
-  const plan = PLANS[level][idx % PLANS[level].length];
+  const plans = STORY_STYLE === "casual" ? CASUAL_PLANS : PLANS;
+  const plan = plans[level][idx % plans[level].length];
+  const dialogueRule =
+    STORY_STYLE === "casual"
+      ? "- Dialogue-heavy: at least two thirds of the sentences are lines of dialogue in 「」 between friends or family, in natural CASUAL spoken Japanese: plain forms (行く, 食べた, 行かない), dropped particles where natural (それ、どこ？), sentence-final ね/よ/な/かな/じゃん/の, contractions (〜ちゃう, 〜てる, 〜なきゃ, 〜って), questions with rising の/？. Do not use です/ます in the dialogue except where a character is speaking to a stranger. Short plain-form narration links the lines (と言った, と聞いた)."
+      : "- Some dialogue in 「」, e.g. 「ありがとうございます。」 or 「大丈夫？」と聞きました。 A sentence may be a whole line of dialogue. Narration mostly polite (です/ます) for N5, plain or polite for N4/N3, but consistent within the story.";
   return `Write a short, coherent Japanese story for a vocabulary typing game for JLPT ${level} learners. The learner types it sentence by sentence, in order.
 
 Premise: ${plan}
@@ -91,7 +127,7 @@ Premise: ${plan}
 Story rules:
 - ${MIN_SENT + 2}-${MAX_SENT - 2} sentences (hard limits ${MIN_SENT}-${MAX_SENT}), a simple plot with a beginning, a problem and an ending.
 - Two to four recurring characters, introduced early and referred to consistently. Use common surnames (田中, 山田, 佐藤, 鈴木, 木村) or katakana given names (マリア, トム, ケン); no real people.
-- Some dialogue in 「」, e.g. 「ありがとうございます。」 or 「大丈夫？」と聞きました。 A sentence may be a whole line of dialogue. Narration mostly polite (です/ます) for N5, plain or polite for N4/N3, but consistent within the story.
+${dialogueRule}
 - ${STYLE[level]} Every sentence ${MIN_LEN}-${MAX_LEN} characters. Words at or below ${level}; at most one word above ${level} per sentence, and only when needed.
 - Write words in the kanji normally used at this level, katakana for loanwords. Spell numbers in kanji (三本), never digits. No latin letters, no spaces.
 - Each sentence entry is one sentence. Sentences must read naturally in sequence (pronouns, それから, でも, etc.).
@@ -292,16 +328,19 @@ function validateStory(raw, level, id, tokenizer, { strict = false } = {}) {
     level,
     title: String(raw?.title ?? "").trim(),
     titleEn: String(raw?.titleEn ?? "").trim(),
+    ...(raw?.style === "casual" || STORY_STYLE === "casual"
+      ? { style: "casual" }
+      : {}),
     sentences,
   };
   return { story, errors, warnings };
 }
 
 const storyId = (level, idx) =>
-  `${level.toLowerCase()}-${String(idx + 1).padStart(2, "0")}`;
+  `${ID_PREFIX}${level.toLowerCase()}-${String(idx + 1).padStart(2, "0")}`;
 
 function serialize(stories) {
-  const order = (s) => RANK[s.level] * 100 + Number(s.id.slice(3));
+  const order = (s) => RANK[s.level] * 100 + Number(s.id.slice(-2));
   const sorted = [...stories].sort((a, b) => order(a) - order(b));
   // one sentence per line keeps diffs readable
   const body = sorted
@@ -311,6 +350,7 @@ function serialize(stories) {
         level: s.level,
         title: s.title,
         titleEn: s.titleEn,
+        ...(s.style ? { style: s.style } : {}),
       }).slice(0, -1);
       const sents = s.sentences.map((x) => "    " + JSON.stringify(x));
       return `  ${head},"sentences":[\n${sents.join(",\n")}\n  ]}`;
@@ -333,8 +373,9 @@ async function validateFile(file) {
     const errors = [];
     if (!(s.level in RANK)) errors.push(`bad level ${s.level}`);
     if (
-      !/^n[543]-\d\d$/.test(s.id ?? "") ||
-      s.id.slice(0, 2) !== String(s.level).toLowerCase()
+      !/^(c-)?n[543]-\d\d$/.test(s.id ?? "") ||
+      s.id.replace(/^c-/, "").slice(0, 2) !== String(s.level).toLowerCase() ||
+      s.id.startsWith("c-") !== (s.style === "casual")
     )
       errors.push(`bad story id ${s.id} for level ${s.level}`);
     if (ids.has(s.id)) errors.push(`duplicate story id ${s.id}`);
@@ -505,7 +546,7 @@ async function generate() {
     stories: results,
   };
   writeAtomic(
-    path.join(LOG_DIR, "stories-summary.json"),
+    path.join(LOG_DIR, `stories-${STORY_STYLE}-summary.json`),
     JSON.stringify(summary, null, 2),
   );
   log(
@@ -513,7 +554,7 @@ async function generate() {
   );
   if (failed.length)
     log(
-      `rerun failed ones with: node gen-stories.mjs --only=${failed.join(",")}`,
+      `rerun failed ones with: node gen-stories.mjs --style=${STORY_STYLE} --only=${failed.join(",")}`,
     );
   process.exit(failed.length ? 1 : 0);
 }

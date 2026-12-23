@@ -27,4 +27,5 @@ export type {
   JlptLevel,
   Story,
   StoryCollection,
+  StoryStyle,
 } from "./types.js";

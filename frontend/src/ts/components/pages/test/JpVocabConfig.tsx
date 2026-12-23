@@ -4,6 +4,7 @@ import { getConfig } from "../../../config/store";
 import {
   BLANK_INTERVALS,
   STORY_LEVELS,
+  STORY_STYLES,
   getJpVocabSettings,
   updateJpVocabSettings,
 } from "../../../jpvocab/settings";
@@ -64,6 +65,16 @@ export function JpVocabConfig(): JSXElement {
                 active={getJpVocabSettings().storyLevel === level}
                 onClick={() => set({ storyLevel: level })}
                 text={level.toLowerCase()}
+              />
+            )}
+          </For>
+          <span class="mx-1">|</span>
+          <For each={STORY_STYLES}>
+            {(style) => (
+              <ConfigButton
+                active={getJpVocabSettings().storyStyle === style}
+                onClick={() => set({ storyStyle: style })}
+                text={style}
               />
             )}
           </For>
