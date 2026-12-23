@@ -24,8 +24,18 @@ export function Footer(): JSXElement {
           "opacity-0": isFocusMode(),
         })}
       >
-        {/* no monkeytype contact/support/social/legal links */}
-        <div></div>
+        {/* credit to the project this is forked from */}
+        <div class="p-2" data-ui-element="footerCredit">
+          Built on top of the open-source{" "}
+          <a
+            href="https://monkeytype.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sub underline hover:text-text"
+          >
+            Monkeytype
+          </a>
+        </div>
         <div class="flex flex-col items-end text-right lg:flex-row">
           <ThemeIndicator />
           <VersionButton />
