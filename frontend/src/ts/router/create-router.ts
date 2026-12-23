@@ -60,6 +60,8 @@ export function createAppRouter(
   }
 
   const router = createRouter({
+    // GitHub Pages serves the app under /<repo>/ (BASE_PATH)
+    basepath: import.meta.env.BASE_URL,
     routeTree,
     context,
     history,

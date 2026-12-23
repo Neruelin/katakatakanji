@@ -9,6 +9,7 @@ import { hideLoaderBar, showLoaderBar } from "../../states/loader-bar";
 import { showNoticeNotification } from "../../states/notifications";
 import { getConfiguredTheme, getTheme } from "../../theme/state";
 import { isColorDark } from "../../utils/colors";
+import { withBase } from "../../utils/env";
 import { FavIcon } from "./FavIcon";
 
 /** The `:root` color variables for `theme`. */
@@ -88,7 +89,10 @@ export function Theme(): JSXElement {
     } else {
       hideLoaderBar();
     }
-    linkEl()?.setAttribute("href", hasCss ? `/themes/${name}.css` : "");
+    linkEl()?.setAttribute(
+      "href",
+      hasCss ? withBase(`/themes/${name}.css`) : "",
+    );
   });
 
   // tailwind's dark: variant

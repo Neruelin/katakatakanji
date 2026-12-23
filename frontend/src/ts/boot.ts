@@ -8,7 +8,7 @@ import { firebaseAuthProvider } from "./auth/providers/firebase";
 import { initConnection } from "./states/connection";
 import { setAppReady, setVersion } from "./states/core";
 import { showModal } from "./states/modals";
-import { isDevEnvironment, isStaticOnly } from "./utils/env";
+import { isDevEnvironment, isStaticOnly, withBase } from "./utils/env";
 import { fetchLatestVersion } from "./utils/version";
 
 /** App startup work that doesn't touch the DOM: starts the config load and
@@ -65,7 +65,7 @@ function registerServiceWorker(): void {
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker
-          .register("/sw.js", { scope: "/" })
+          .register(withBase("/sw.js"), { scope: withBase("/") })
           .then((registration) => {
             console.log(
               "ServiceWorker registration successful with scope: ",

@@ -6,7 +6,7 @@ following `../SCHEMA.md`.
 ## Rerun
 
 ```
-cd /Users/tylmc/.kiro/crew/scratch/52c3f7fe/shared/gen
+cd tools/jpvocab-gen
 npm install
 AWS_PAGER="" aws --profile personalstacks --region us-east-1 sts get-caller-identity   # creds must be valid
 node gen.mjs --target=1200 --batch=22 --concurrency=8 --partial=50
@@ -64,7 +64,7 @@ sentences each, one Converse call per story (tool `submit_story`). Shared auth/k
 (`gen.mjs` is unchanged and standalone).
 
 ```
-cd /Users/tylmc/.kiro/crew/workspace/typinggame/tools/jpvocab-gen
+cd tools/jpvocab-gen
 npm install
 AWS_PAGER="" aws --profile personalstacks --region us-east-1 sts get-caller-identity   # creds must be valid
 node gen-stories.mjs --levels=N5,N4,N3 --perLevel=5 --concurrency=5

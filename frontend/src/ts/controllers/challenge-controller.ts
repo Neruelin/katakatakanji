@@ -19,6 +19,7 @@ import { hideLoaderBar, showLoaderBar } from "../states/loader-bar";
 import { getLoadedChallenge, setLoadedChallenge } from "../states/test";
 import { TEST_SETTINGS_KEYS } from "../test/engine/test-settings";
 import { areUnsortedArraysEqual } from "@monkeytype/util/arrays";
+import { withBase } from "../utils/env";
 
 let challengeLoading = false;
 
@@ -253,7 +254,9 @@ export async function setup(challengeName: ChallengeName): Promise<boolean> {
       });
     } else if (settings.type === "script") {
       showLoaderBar();
-      const response = await fetch(`/challenges/${settings.parameters.script}`);
+      const response = await fetch(
+        withBase(`/challenges/${settings.parameters.script}`),
+      );
       hideLoaderBar();
       if (response.status !== 200) {
         throw new Error(`${response.status} ${response.statusText}`);

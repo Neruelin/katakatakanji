@@ -61,6 +61,18 @@ STATIC_ONLY=true RECAPTCHA_SITE_KEY=6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI nod
 - **Hosting:** upload `frontend/dist` to any static host.
 - **HTTPS:** serve it over HTTPS on any address other than localhost.
 - **Accounts and leaderboards:** these need the Monkeytype backend. See `docs/SELF_HOSTING.md`.
+- **Subpath hosting:** set `BASE_PATH=/some/path/` when the site isn't served from the domain root.
+
+## GitHub Pages
+
+`.github/workflows/pages.yml` builds the static site and deploys it on every push to `main`. It sets `BASE_PATH` to `/<repo name>/`.
+
+To turn it on once, in the GitHub repo:
+1. Go to **Settings > Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Push to `main`, or run the workflow from the **Actions** tab.
+
+The site is then at `https://<user>.github.io/<repo>/`.
 
 # Generating content
 

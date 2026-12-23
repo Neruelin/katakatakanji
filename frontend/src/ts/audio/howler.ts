@@ -1,5 +1,6 @@
 import type { Howl } from "howler";
 import { getConfig } from "../config/store";
+import { withBase } from "../utils/env";
 
 let howlerModulePromise: Promise<typeof import("howler")> | null = null;
 export async function getHowlerModule(): Promise<typeof import("howler")> {
@@ -12,7 +13,7 @@ const howlers: Record<string, Promise<Howl>> = {};
 export async function getHowl(src: string): Promise<Howl> {
   howlers[src] ??= (async () => {
     const { Howl } = await getHowlerModule();
-    return new Howl({ src });
+    return new Howl({ src: withBase(src) });
   })();
 
   return howlers[src];

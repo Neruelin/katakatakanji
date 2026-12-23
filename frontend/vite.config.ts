@@ -130,16 +130,16 @@ function getPlugins({
       manifest: {
         short_name: "KatakataKanji",
         name: "KatakataKanji",
-        start_url: "/",
+        start_url: ".",
         icons: [
           {
-            src: "/images/icons/maskable_icon_x512.png",
+            src: "images/icons/maskable_icon_x512.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "maskable",
           },
           {
-            src: "/images/icons/general_icon_x512.png",
+            src: "images/icons/general_icon_x512.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "any",
@@ -342,6 +342,8 @@ export default defineConfig(({ mode }): UserConfig => {
   }
 
   return {
+    // site path prefix, eg. "/katakatakanji/" for GitHub Pages (see withBase)
+    base: env["BASE_PATH"] ?? "/",
     plugins: getPlugins({ isDevelopment, useSentry: useSentry, env }),
     build: getBuildOptions({ enableSourceMaps: useSentry }),
     css: getCssOptions({ isDevelopment }),

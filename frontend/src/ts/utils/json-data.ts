@@ -1,7 +1,7 @@
 import { Language, LanguageObject } from "@monkeytype/schemas/languages";
 import { LayoutObject } from "@monkeytype/schemas/layouts";
 import { languageHashes } from "virtual:language-hashes";
-import { isDevEnvironment } from "./env";
+import { isDevEnvironment, withBase } from "./env";
 import { toHex } from "./strings";
 
 //pin implementation
@@ -17,7 +17,8 @@ const cryptoSubtle = window.crypto.subtle;
 async function fetchJson<T>(url: string): Promise<T> {
   try {
     if (!url) throw new Error("No URL");
-    const res = await fetch(url);
+    // site files ("/languages/...") live under the build's base path
+    const res = await fetch(url.startsWith("/") ? withBase(url) : url);
     if (res.ok) {
       if (!res.headers.get("content-type")?.startsWith("application/json")) {
         throw new Error("Content is not JSON");
